@@ -4,9 +4,9 @@ Internal operations platform for The Listings Lab. Replaces the 46-table Airtabl
 
 See [`PLAN.md`](./PLAN.md) for the full roadmap.
 
-## Status: Phase 0 (Foundations)
+## Status: Phase 0 + Phase 1 (Sales Core)
 
-Shipped:
+Phase 0 shipped:
 - Next.js 15 App Router + TypeScript (strict)
 - Postgres 16 via Drizzle ORM + Drizzle Kit migrations
 - Clerk auth (route middleware + protected pages)
@@ -15,6 +15,17 @@ Shipped:
 - `audit_log` table + `recordAudit()` helper, wired into `access_denied` events
 - Local Postgres via `docker-compose.yml`
 - GitHub Actions CI: lint, typecheck, generate + run migrations
+
+Phase 1 shipped:
+- Schema: `organizations`, `people` (typed contact/lead/member/team/alumni), `programs`, `enrollments`, `calls` with `call_type`, `call_outcome`, `call_objection` enums + `pipeline_stage` enum
+- Drizzle relations for nested fetches
+- tRPC routers: `people` (list/get/create/updateStage/countsByStage), `calls` (list/get/log/conversionRates)
+- Pipeline kanban (`/sales`) with conversion rates header
+- Person detail (`/sales/people/[id]`) with call history
+- Call detail (`/sales/calls/[id]`)
+- Log Call form (`/sales/calls/new`) — auto-advances pipeline stage based on outcome
+- Integration adapter interfaces + stubs for Stripe / Acuity / GHL (real impls land with credentials)
+- Seed script (`npm run db:seed`) with 3 programs, 6 people across stages, 5 demo calls
 
 ## Requirements
 
@@ -32,6 +43,7 @@ npm install
 npm run db:up           # start Postgres
 npm run db:generate     # (only if you changed schema)
 npm run db:migrate      # apply migrations
+npm run db:seed         # demo data for the pipeline
 npm run dev
 ```
 
@@ -94,9 +106,11 @@ Every `access_denied` is recorded automatically by `roleProcedure`. Mutations in
 - `lint-typecheck` — eslint + `tsc --noEmit`
 - `migrations` — spins up Postgres, regenerates and applies migrations against a clean DB
 
-## Next: Phase 1 — Sales Core
+## Next: Phase 2 — Finance
 
-- `people` table (contacts/leads/members/team) + ingestion from Acuity & Stripe
-- `calls` table with type enum (discovery / strategy / enrollment / coaching)
-- Pipeline view (kanban) + call detail
-- Setter dashboards
+- `payments` ledger (Stripe-shaped)
+- `invoices` / `contracts`
+- P&L view
+- Expenses entry
+- Refund / dunning flows
+- Wire up the Stripe adapter once `STRIPE_SECRET_KEY` is provided

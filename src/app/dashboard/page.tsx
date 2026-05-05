@@ -24,10 +24,11 @@ export default async function DashboardPage() {
 
       <section className="card">
         <h2 style={{ marginTop: 0 }}>Today</h2>
-        <p className="muted">
-          Welcome, {me.displayName ?? me.email}. This is the Phase 0 shell —
-          modules will fill in here as Phases 1–7 land.
-        </p>
+        <p className="muted">Welcome, {me.displayName ?? me.email}.</p>
+        <div className="row" style={{ gap: 12 }}>
+          <Link href="/sales">→ Sales pipeline</Link>
+          <Link href="/sales/calls/new">+ Log a call</Link>
+        </div>
       </section>
 
       <section className="card">
