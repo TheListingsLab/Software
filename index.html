@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sales Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    --bg: #0f1115;
+    --panel: #171a21;
+    --panel-2: #1d2129;
+    --line: #262b36;
+    --text: #e6e8ee;
+    --muted: #8b93a7;
+    --accent: #6ea8fe;
+    --green: #3fbf7f;
+    --red: #ef5b6b;
+    --amber: #f6b352;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  header { display: flex; align-items: center; justify-content: space-between; padding: 18px 24px; border-bottom: 1px solid var(--line); }
+  header h1 { font-size: 18px; margin: 0; font-weight: 600; letter-spacing: 0.2px; }
+  header .meta { color: var(--muted); font-size: 12px; }
+  main { padding: 20px 24px 40px; max-width: 1500px; margin: 0 auto; }
+  .filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+  .filters label { display: flex; flex-direction: column; gap: 4px; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+  .filters select, .filters input {
+    background: var(--panel); color: var(--text); border: 1px solid var(--line);
+    padding: 7px 10px; border-radius: 6px; font-size: 13px; min-width: 140px;
+  }
+  .filters button {
+    align-self: end; background: var(--panel-2); color: var(--text); border: 1px solid var(--line);
+    padding: 8px 14px; border-radius: 6px; font-size: 13px; cursor: pointer;
+  }
+  .filters button:hover { border-color: var(--accent); }
+
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 20px; }
+  .kpi { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .kpi .label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+  .kpi .value { font-size: 22px; font-weight: 600; margin-top: 4px; }
+  .kpi .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px 8px; }
+  .card h3 { margin: 0 0 8px; font-size: 13px; font-weight: 600; color: var(--text); letter-spacing: 0.2px; }
+  .card.s4 { grid-column: span 4; }
+  .card.s6 { grid-column: span 6; }
+  .card.s8 { grid-column: span 8; }
+  .card.s12 { grid-column: span 12; }
+  .chart-wrap { position: relative; height: 260px; }
+  .chart-wrap.tall { height: 320px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  table th, table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  table th { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 500; }
+  table td.num, table th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; background: var(--panel-2); font-size: 11px; color: var(--muted); }
+  .empty { color: var(--muted); padding: 12px; font-style: italic; }
+  @media (max-width: 1100px) {
+    .card.s4, .card.s6, .card.s8 { grid-column: span 12; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Sales Dashboard</h1>
+    <div class="meta" id="meta">Loading…</div>
+  </div>
+  <div class="meta">Source: ☎️💰 Sales Call Results</div>
+</header>
+<main>
+  <div class="filters" id="filters">
+    <label>From <input type="date" id="from" /></label>
+    <label>To <input type="date" id="to" /></label>
+    <label>Closer <select id="closer"><option value="">All</option></select></label>
+    <label>Setter <select id="setter"><option value="">All</option></select></label>
+    <label>Source <select id="source"><option value="">All</option></select></label>
+    <label>Call Type <select id="callType"><option value="">All</option></select></label>
+    <button id="reset">Reset</button>
+  </div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="grid">
+    <div class="card s8">
+      <h3>Revenue & Sales by Month</h3>
+      <div class="chart-wrap tall"><canvas id="chRevenue"></canvas></div>
+    </div>
+    <div class="card s4">
+      <h3>Call Outcomes</h3>
+      <div class="chart-wrap tall"><canvas id="chOutcome"></canvas></div>
+    </div>
+
+    <div class="card s6">
+      <h3>Closer Leaderboard</h3>
+      <div id="closerTable"></div>
+    </div>
+    <div class="card s6">
+      <h3>Setter Leaderboard</h3>
+      <div id="setterTable"></div>
+    </div>
+
+    <div class="card s4">
+      <h3>Lead Sources</h3>
+      <div class="chart-wrap"><canvas id="chSource"></canvas></div>
+    </div>
+    <div class="card s4">
+      <h3>Products Sold</h3>
+      <div class="chart-wrap"><canvas id="chProduct"></canvas></div>
+    </div>
+    <div class="card s4">
+      <h3>Top Objections</h3>
+      <div class="chart-wrap"><canvas id="chObjection"></canvas></div>
+    </div>
+
+    <div class="card s12">
+      <h3>Recent Sales</h3>
+      <div id="recentTable"></div>
+    </div>
+  </div>
+</main>
+
+<script>
+const fmtMoney = n => (n == null ? '—' : '$' + Math.round(n).toLocaleString());
+const fmtPct = n => (Number.isFinite(n) ? (n * 100).toFixed(1) + '%' : '—');
+const palette = ['#6ea8fe','#3fbf7f','#f6b352','#ef5b6b','#b48cf2','#4cd6c1','#ff8a65','#9ccc65','#7e57c2','#26c6da','#ffca28','#ec407a'];
+
+let RAW = [];
+const charts = {};
+
+async function load() {
+  const r = await fetch('data/sales.json');
+  RAW = await r.json();
+  initFilters();
+  applyFilters();
+}
+
+function uniqSorted(arr) {
+  return [...new Set(arr.filter(Boolean))].sort((a,b) => a.localeCompare(b));
+}
+
+function initFilters() {
+  const fill = (id, vals) => {
+    const sel = document.getElementById(id);
+    vals.forEach(v => {
+      const o = document.createElement('option');
+      o.value = v; o.textContent = v;
+      sel.appendChild(o);
+    });
+  };
+  fill('closer', uniqSorted(RAW.map(r => r.closer)));
+  fill('setter', uniqSorted(RAW.map(r => r.setter)));
+  fill('source', uniqSorted(RAW.map(r => r.source)));
+  fill('callType', uniqSorted(RAW.map(r => r.callType)));
+
+  const dates = RAW.map(r => r.date).filter(Boolean).sort();
+  if (dates.length) {
+    document.getElementById('from').min = dates[0];
+    document.getElementById('from').max = dates[dates.length - 1];
+    document.getElementById('to').min = dates[0];
+    document.getElementById('to').max = dates[dates.length - 1];
+  }
+
+  ['from','to','closer','setter','source','callType'].forEach(id => {
+    document.getElementById(id).addEventListener('change', applyFilters);
+  });
+  document.getElementById('reset').addEventListener('click', () => {
+    ['from','to','closer','setter','source','callType'].forEach(id => document.getElementById(id).value = '');
+    applyFilters();
+  });
+
+  document.getElementById('meta').textContent =
+    `${RAW.length.toLocaleString()} call records · ${dates[0]} → ${dates[dates.length - 1]}`;
+}
+
+function getFilters() {
+  return {
+    from: document.getElementById('from').value,
+    to: document.getElementById('to').value,
+    closer: document.getElementById('closer').value,
+    setter: document.getElementById('setter').value,
+    source: document.getElementById('source').value,
+    callType: document.getElementById('callType').value,
+  };
+}
+
+function applyFilters() {
+  const f = getFilters();
+  const rows = RAW.filter(r => {
+    if (f.from && (!r.date || r.date < f.from)) return false;
+    if (f.to && (!r.date || r.date > f.to)) return false;
+    if (f.closer && r.closer !== f.closer) return false;
+    if (f.setter && r.setter !== f.setter) return false;
+    if (f.source && r.source !== f.source) return false;
+    if (f.callType && r.callType !== f.callType) return false;
+    return true;
+  });
+  render(rows);
+}
+
+function render(rows) {
+  renderKpis(rows);
+  renderRevenueChart(rows);
+  renderOutcomeChart(rows);
+  renderCloserTable(rows);
+  renderSetterTable(rows);
+  renderSourceChart(rows);
+  renderProductChart(rows);
+  renderObjectionChart(rows);
+  renderRecent(rows);
+}
+
+function renderKpis(rows) {
+  const total = rows.length;
+  const purchases = rows.filter(r => r.purchased === 'Yes').length;
+  const revenue = rows.reduce((s, r) => s + (r.totalAmount || 0), 0);
+  const upfront = rows.reduce((s, r) => s + (r.upfront || 0), 0);
+  const showed = rows.filter(r => r.callResult === '✔️ Showed').length;
+  const noShow = rows.filter(r => r.callResult === '❌ No Show').length;
+  const decided = rows.filter(r => r.purchased === 'Yes' || r.purchased === 'No').length;
+  const showAttemptable = showed + noShow + rows.filter(r => r.callResult === '👎 Cancelled' || r.callResult === '📅 Reschedule').length;
+
+  const kpis = [
+    { label: 'Total Calls', value: total.toLocaleString() },
+    { label: 'Sales', value: purchases.toLocaleString(), sub: decided ? `${fmtPct(purchases/decided)} close rate` : null },
+    { label: 'Revenue', value: fmtMoney(revenue) },
+    { label: 'Upfront Collected', value: fmtMoney(upfront) },
+    { label: 'Avg Deal Size', value: purchases ? fmtMoney(revenue / purchases) : '—' },
+    { label: 'Show Rate', value: showAttemptable ? fmtPct(showed / showAttemptable) : '—', sub: `${showed} showed / ${noShow} no-show` },
+  ];
+  document.getElementById('kpis').innerHTML = kpis.map(k => `
+    <div class="kpi">
+      <div class="label">${k.label}</div>
+      <div class="value">${k.value}</div>
+      ${k.sub ? `<div class="sub">${k.sub}</div>` : ''}
+    </div>
+  `).join('');
+}
+
+function ymKey(d) { return d ? d.slice(0, 7) : null; }
+
+function renderRevenueChart(rows) {
+  const buckets = {};
+  rows.forEach(r => {
+    const k = ymKey(r.date);
+    if (!k) return;
+    if (!buckets[k]) buckets[k] = { revenue: 0, sales: 0, calls: 0 };
+    buckets[k].calls += 1;
+    if (r.purchased === 'Yes') buckets[k].sales += 1;
+    buckets[k].revenue += r.totalAmount || 0;
+  });
+  const labels = Object.keys(buckets).sort();
+  const revenue = labels.map(l => buckets[l].revenue);
+  const sales = labels.map(l => buckets[l].sales);
+  const calls = labels.map(l => buckets[l].calls);
+
+  upsertChart('chRevenue', {
+    type: 'bar',
+    data: {
+      labels,
+      datasets: [
+        { label: 'Revenue', data: revenue, backgroundColor: '#6ea8fe', yAxisID: 'y' },
+        { label: 'Sales', data: sales, type: 'line', borderColor: '#3fbf7f', backgroundColor: '#3fbf7f', yAxisID: 'y1', tension: 0.3, pointRadius: 3 },
+        { label: 'Calls', data: calls, type: 'line', borderColor: '#f6b352', backgroundColor: '#f6b352', yAxisID: 'y1', tension: 0.3, pointRadius: 2, borderDash: [4,4] },
+      ],
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: { legend: { labels: { color: '#e6e8ee' } } },
+      scales: {
+        x: { ticks: { color: '#8b93a7' }, grid: { color: '#262b36' } },
+        y: { position: 'left', ticks: { color: '#8b93a7', callback: v => '$' + v.toLocaleString() }, grid: { color: '#262b36' } },
+        y1: { position: 'right', ticks: { color: '#8b93a7' }, grid: { drawOnChartArea: false } },
+      },
+    },
+  });
+}
+
+function renderOutcomeChart(rows) {
+  const counts = {};
+  rows.forEach(r => {
+    const k = r.callResult || 'Unknown';
+    counts[k] = (counts[k] || 0) + 1;
+  });
+  const labels = Object.keys(counts);
+  const data = labels.map(l => counts[l]);
+  upsertChart('chOutcome', {
+    type: 'doughnut',
+    data: { labels, datasets: [{ data, backgroundColor: palette, borderWidth: 0 }] },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { position: 'bottom', labels: { color: '#e6e8ee', boxWidth: 12 } } },
+    },
+  });
+}
+
+function leaderboard(rows, key) {
+  const map = {};
+  rows.forEach(r => {
+    const k = r[key]; if (!k) return;
+    if (!map[k]) map[k] = { person: k, calls: 0, sales: 0, revenue: 0 };
+    map[k].calls += 1;
+    if (r.purchased === 'Yes') map[k].sales += 1;
+    map[k].revenue += r.totalAmount || 0;
+  });
+  return Object.values(map).sort((a,b) => b.revenue - a.revenue);
+}
+
+function renderTable(elId, rows) {
+  const el = document.getElementById(elId);
+  if (!rows.length) { el.innerHTML = '<div class="empty">No data</div>'; return; }
+  el.innerHTML = `
+    <table>
+      <thead><tr>
+        <th>Name</th><th class="num">Calls</th><th class="num">Sales</th>
+        <th class="num">Close %</th><th class="num">Revenue</th>
+      </tr></thead>
+      <tbody>
+        ${rows.map(r => `
+          <tr>
+            <td>${r.person}</td>
+            <td class="num">${r.calls}</td>
+            <td class="num">${r.sales}</td>
+            <td class="num">${r.calls ? fmtPct(r.sales / r.calls) : '—'}</td>
+            <td class="num">${fmtMoney(r.revenue)}</td>
+          </tr>`).join('')}
+      </tbody>
+    </table>
+  `;
+}
+
+function renderCloserTable(rows) { renderTable('closerTable', leaderboard(rows, 'closer').slice(0, 10)); }
+function renderSetterTable(rows) { renderTable('setterTable', leaderboard(rows, 'setter').slice(0, 10)); }
+
+function renderBarish(canvasId, rows, key, max = 8) {
+  const counts = {};
+  rows.forEach(r => { const k = r[key] || 'Unknown'; counts[k] = (counts[k] || 0) + 1; });
+  const entries = Object.entries(counts).sort((a,b) => b[1] - a[1]).slice(0, max);
+  upsertChart(canvasId, {
+    type: 'bar',
+    data: {
+      labels: entries.map(e => e[0]),
+      datasets: [{ data: entries.map(e => e[1]), backgroundColor: palette }],
+    },
+    options: {
+      indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { ticks: { color: '#8b93a7' }, grid: { color: '#262b36' } },
+        y: { ticks: { color: '#e6e8ee' }, grid: { display: false } },
+      },
+    },
+  });
+}
+
+function renderSourceChart(rows) { renderBarish('chSource', rows, 'source'); }
+function renderProductChart(rows) {
+  const sold = rows.filter(r => r.purchased === 'Yes');
+  renderBarish('chProduct', sold, 'product');
+}
+function renderObjectionChart(rows) {
+  const obj = rows.filter(r => r.objection);
+  renderBarish('chObjection', obj, 'objection');
+}
+
+function renderRecent(rows) {
+  const sales = rows.filter(r => r.purchased === 'Yes')
+    .sort((a,b) => (b.joinDate || b.date || '').localeCompare(a.joinDate || a.date || ''))
+    .slice(0, 15);
+  const el = document.getElementById('recentTable');
+  if (!sales.length) { el.innerHTML = '<div class="empty">No sales in current filter</div>'; return; }
+  el.innerHTML = `
+    <table>
+      <thead><tr>
+        <th>Date</th><th>Name</th><th>Product</th><th>Closer</th><th>Source</th><th class="num">Amount</th>
+      </tr></thead>
+      <tbody>
+        ${sales.map(r => `
+          <tr>
+            <td>${r.joinDate || r.date || ''}</td>
+            <td>${r.name || ''}</td>
+            <td>${r.product ? `<span class="pill">${r.product}</span>` : ''}</td>
+            <td>${r.closer || ''}</td>
+            <td>${r.source || ''}</td>
+            <td class="num">${fmtMoney(r.totalAmount)}</td>
+          </tr>`).join('')}
+      </tbody>
+    </table>
+  `;
+}
+
+function upsertChart(id, config) {
+  if (charts[id]) { charts[id].destroy(); }
+  const ctx = document.getElementById(id).getContext('2d');
+  charts[id] = new Chart(ctx, config);
+}
+
+Chart.defaults.color = '#8b93a7';
+Chart.defaults.borderColor = '#262b36';
+load().catch(e => {
+  document.getElementById('meta').textContent = 'Failed to load data: ' + e.message;
+});
+</script>
+</body>
+</html>
