@@ -1,0 +1,372 @@
+{
+  "tableId": "tbl8GLIivjAlvBXsY",
+  "name": "☎️💰 Sales Call Results",
+  "fields": [
+    {
+      "id": "fldmnl3sEOd9V7cgV",
+      "name": "🧔 Name",
+      "type": "singleLineText",
+      "options": null
+    },
+    {
+      "id": "fldTbIgLXaO5ASEoL",
+      "name": "Created Date",
+      "type": "createdTime",
+      "options": null
+    },
+    {
+      "id": "fldZ8NxgdqJvhD77D",
+      "name": "Month",
+      "type": "formula",
+      "options": null
+    },
+    {
+      "id": "fld9hhBeV9DqjHVFk",
+      "name": "📧 Email",
+      "type": "email",
+      "options": null
+    },
+    {
+      "id": "fldVVf4PYkmJEhAPx",
+      "name": "📞 Phone Number",
+      "type": "singleLineText",
+      "options": null
+    },
+    {
+      "id": "fldi3jYjH6KmYsXJp",
+      "name": "📞 Call Type",
+      "type": "singleSelect",
+      "options": null
+    },
+    {
+      "id": "fldRzUhjbueUl6txC",
+      "name": "📞 Call Result",
+      "type": "singleSelect",
+      "options": null
+    },
+    {
+      "id": "fldoR7zGdDrDTJOFV",
+      "name": "📽 Recording Link",
+      "type": "singleLineText",
+      "options": null
+    },
+    {
+      "id": "fldUOe86CN3nY4szt",
+      "name": "📝 Notes",
+      "type": "multilineText",
+      "options": null
+    },
+    {
+      "id": "fldIFzdUvYYTKszNM",
+      "name": "📲 Source",
+      "type": "singleSelect",
+      "options": null
+    },
+    {
+      "id": "fldsInVnT1IUgdQ77",
+      "name": "👦 Referred By",
+      "type": "singleLineText",
+      "options": null
+    },
+    {
+      "id": "fldTg14pCa0p3oo0k",
+      "name": "❓ Where They Heard of Jess",
+      "type": "singleSelect",
+      "options": null
+    },
+    {
+      "id": "fld6FZosTAkYKjVSJ",
+      "name": "📝 If Other",
+      "type": "singleLineText",
+      "options": null
+    },
+    {
+      "id": "fldNChsVpXANWCsrj",
+      "name": "#️⃣ How Long Have They Been Following Jess",
+      "type": "singleSelect",
+      "options": null
+    },
+    {
+      "id": "fldcELzLOdY0i8TEM",
+      "name": "❓ Was This a Good Lead",
+      "type": "singleSelect",
+      "options": null
+    },
+    {
+      "id": "fldP0UdoIBQ3ihExk",
+      "name": "💪 Call Quality",
+      "type": "rating",
+      "options": null
+    },
+    {
+      "id": "fldgm495e2cLttfwh",
+      "name": "#️⃣ Years in Real Estate",
+      "type": "singleSelect",
+      "options": null
+    },
+    {
+      "id": "fldfCDvlv9mqlolnt",
+      "name": "💲 Gross Closed Income",
+      "type": "singleSelect",
+      "options": null
+    },
+    {
+      "id": "fld5LPrfK2XkpYkSY",
+      "name": "💰 Did They Purchase?",
+      "type": "singleSelect",
+      "options": null
+    },
+    {
+      "id": "fldu1EYmMrX5NX35k",
+      "name": "❓ Did This Discovery Call Book to A Strategy Call?",
+      "type": "singleSelect",
+      "options": null
+    },
+    {
+      "id": "fldxkpAPPFU3wDTGi",
+      "name": "❓ Is This a Short Term or Long Term Nurture",
+      "type": "singleSelect",
+      "options": null
+    },
+    {
+      "id": "fldgBYoKhWvkCyso8",
+      "name": "🎁 Program",
+      "type": "multipleRecordLinks",
+      "options": null
+    },
+    {
+      "id": "fldfg5hYz7QcObWfg",
+      "name": "📦 Product Name",
+      "type": "singleSelect",
+      "options": null
+    },
+    {
+      "id": "fldq0jrnlMmpfAOvT",
+      "name": "☎️ Call Type Sales Was Closed",
+      "type": "singleSelect",
+      "options": null
+    },
+    {
+      "id": "fldFy1OuZ482zDlZ1",
+      "name": "💵 Payment Type for 1st Year",
+      "type": "singleSelect",
+      "options": null
+    },
+    {
+      "id": "fld1VUEBfuIVNoO8R",
+      "name": "💵 Payment Type for 2nd Year and Beyond",
+      "type": "singleSelect",
+      "options": null
+    },
+    {
+      "id": "fldJ9Snqaz5iIUWBd",
+      "name": "📆 Next Payment",
+      "type": "date",
+      "options": null
+    },
+    {
+      "id": "fldHk8fdm3R3bya3a",
+      "name": "💰 Upfront CC",
+      "type": "currency",
+      "options": null
+    },
+    {
+      "id": "fldY1dGAGkJHg3OVq",
+      "name": "♻️ Payment Amount",
+      "type": "currency",
+      "options": null
+    },
+    {
+      "id": "fldKJRYOYpt2g5Luw",
+      "name": "🏦 Total Amount",
+      "type": "currency",
+      "options": null
+    },
+    {
+      "id": "fldur1Fp3hzCNgs3R",
+      "name": "#️⃣  of Payments Made",
+      "type": "number",
+      "options": null
+    },
+    {
+      "id": "fldXSPeMgPGzNtIJq",
+      "name": "#️⃣  Total # of Payments",
+      "type": "number",
+      "options": null
+    },
+    {
+      "id": "fldEUoh4bnfPnr69T",
+      "name": "📝 PP Notes",
+      "type": "richText",
+      "options": null
+    },
+    {
+      "id": "fldXeYc2atDluem6F",
+      "name": "📝 Contract Additions/Deletions",
+      "type": "multilineText",
+      "options": null
+    },
+    {
+      "id": "fld3PpyQ77ntew1fl",
+      "name": "💳 Credit Card #",
+      "type": "singleLineText",
+      "options": null
+    },
+    {
+      "id": "fld8AYOzUrCjDpRw4",
+      "name": "📆 Expiry",
+      "type": "singleLineText",
+      "options": null
+    },
+    {
+      "id": "fldMFFrVzGUfPRLZA",
+      "name": "🔙 CVV",
+      "type": "number",
+      "options": null
+    },
+    {
+      "id": "fldFXP8DCZz962y36",
+      "name": "💳 Processor",
+      "type": "singleSelect",
+      "options": null
+    },
+    {
+      "id": "fldtDjQLnwCsPS02l",
+      "name": "✅ Join Date",
+      "type": "date",
+      "options": null
+    },
+    {
+      "id": "fldBgGGX0xfOUl1c6",
+      "name": "👨‍🦰 Submitted By",
+      "type": "singleSelect",
+      "options": null
+    },
+    {
+      "id": "fldn9GI3ATVFrnlxi",
+      "name": "For GHL Opportunity",
+      "type": "multipleRecordLinks",
+      "options": null
+    },
+    {
+      "id": "fldIsG3IXmnD1BOkj",
+      "name": "GHL ID (from For GHL Opportunity)",
+      "type": "multipleLookupValues",
+      "options": null
+    },
+    {
+      "id": "fldJAXQ68UgFcMNUv",
+      "name": "🧔 Set By",
+      "type": "singleSelect",
+      "options": null
+    },
+    {
+      "id": "fldhcokqZjBU8mHtE",
+      "name": "Created By",
+      "type": "createdBy",
+      "options": null
+    },
+    {
+      "id": "fldeJ9VMdiLMPHZNa",
+      "name": "💰 Acuity Report",
+      "type": "multipleRecordLinks",
+      "options": null
+    },
+    {
+      "id": "fld6oF00FlWxjAc8u",
+      "name": "Sales Responsibility (from 💰 Sales Report)",
+      "type": "multipleLookupValues",
+      "options": null
+    },
+    {
+      "id": "fldQQDITLkcxiNhKe",
+      "name": "Time of Call (EST) (from 💰 Sales Report)",
+      "type": "multipleLookupValues",
+      "options": null
+    },
+    {
+      "id": "fldc6uesYeG2a40hu",
+      "name": "Date of Call (from 💰 Sales Report)",
+      "type": "multipleLookupValues",
+      "options": null
+    },
+    {
+      "id": "fld2y0T0wKTmNZKLg",
+      "name": "Call Type (from 💰 Sales Report)",
+      "type": "multipleLookupValues",
+      "options": null
+    },
+    {
+      "id": "fldcG4xQl7L64BGUH",
+      "name": "👦 Name (from 🎁 Program)",
+      "type": "multipleLookupValues",
+      "options": null
+    },
+    {
+      "id": "fldZBh5fUtSAR6A5n",
+      "name": "📈 Data",
+      "type": "multipleRecordLinks",
+      "options": null
+    },
+    {
+      "id": "fldKlJXtpBSs2Cb43",
+      "name": "🙅‍♂️ Objection",
+      "type": "singleSelect",
+      "options": null
+    },
+    {
+      "id": "fldhbgRYTCYw3jv8Q",
+      "name": "Setter Name (from Setters) (from 💰 Acuity Report)",
+      "type": "multipleLookupValues",
+      "options": null
+    },
+    {
+      "id": "fldPHemAVTRxsIRa2",
+      "name": "💲 Currency",
+      "type": "singleSelect",
+      "options": null
+    },
+    {
+      "id": "fldcbMzgOXdWQyhAo",
+      "name": "💪 Intent Level",
+      "type": "rating",
+      "options": null
+    },
+    {
+      "id": "fldu6OREdSwbTxLbU",
+      "name": "❓ Is this person a licensed agent who has done between $90,000 GCI plus, or has done at least $90,000 GCI in the past 12 months?",
+      "type": "singleSelect",
+      "options": null
+    },
+    {
+      "id": "fldcyvBUIW7ZEF6sM",
+      "name": "Collaborator",
+      "type": "singleCollaborator",
+      "options": null
+    },
+    {
+      "id": "fldfaqoURdbOMj8wB",
+      "name": "☎️ Did They Book an Enrolment Call",
+      "type": "singleSelect",
+      "options": null
+    },
+    {
+      "id": "fldkHi3KyYXEZnA1x",
+      "name": "Set By (from 💰 Acuity Report)",
+      "type": "multipleLookupValues",
+      "options": null
+    },
+    {
+      "id": "fldH2oQSZoDYXj7yj",
+      "name": "Last Modified",
+      "type": "lastModifiedTime",
+      "options": null
+    },
+    {
+      "id": "fld8fMnAjCn9ETabv",
+      "name": "Setters (from 💰 Acuity Report)",
+      "type": "multipleLookupValues",
+      "options": null
+    }
+  ]
+}

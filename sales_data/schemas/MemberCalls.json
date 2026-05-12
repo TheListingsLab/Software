@@ -1,0 +1,252 @@
+{
+  "tableId": "tblYuxeGwXFoQa5YI",
+  "name": "☎️ Member Calls",
+  "fields": [
+    {
+      "id": "fldnZ1W710Ge2NCI4",
+      "name": "Name",
+      "type": "formula",
+      "options": null
+    },
+    {
+      "id": "fldMhUX9sVYLBLGXp",
+      "name": "📆 Call Date",
+      "type": "date",
+      "options": null
+    },
+    {
+      "id": "fldUPaq8hnuJ3r4IR",
+      "name": "🎥 Call Recording Link",
+      "type": "url",
+      "options": null
+    },
+    {
+      "id": "fldw4DuP7BteFztI5",
+      "name": "🧔 Coach",
+      "type": "singleCollaborator",
+      "options": null
+    },
+    {
+      "id": "fldUYT2qyRHkGbwmG",
+      "name": "❌ No Show",
+      "type": "checkbox",
+      "options": null
+    },
+    {
+      "id": "fld4uE7R2Ryt4EFCL",
+      "name": "⭐️ Note Type",
+      "type": "singleSelect",
+      "options": null
+    },
+    {
+      "id": "fldy8fnGDUQKZs8Cp",
+      "name": "🏃‍♀️ Are they working on TLL and not moving forward?",
+      "type": "singleSelect",
+      "options": null
+    },
+    {
+      "id": "fldY0cgESGORycJ2g",
+      "name": "✍️ Notes",
+      "type": "richText",
+      "options": null
+    },
+    {
+      "id": "fldGbnOkOvtqNbmtQ",
+      "name": "🧔 Client",
+      "type": "multipleRecordLinks",
+      "options": null
+    },
+    {
+      "id": "fld3arePjH1akdg5T",
+      "name": "Member Account (from 🧔 Client)",
+      "type": "multipleLookupValues",
+      "options": null
+    },
+    {
+      "id": "fldS6FTofyHTrmlcS",
+      "name": "🏆 What Were the Wins",
+      "type": "richText",
+      "options": null
+    },
+    {
+      "id": "fldSnORcn8xGAEyEV",
+      "name": "💰 GCI - Team Lead to Date",
+      "type": "singleLineText",
+      "options": null
+    },
+    {
+      "id": "fldez5iHTgoiC0c08",
+      "name": "💵 GCI - Team to Date",
+      "type": "singleLineText",
+      "options": null
+    },
+    {
+      "id": "fldwzxdjCQkXm5Zcu",
+      "name": "💪 What self accountability does the member need to be held to?",
+      "type": "richText",
+      "options": null
+    },
+    {
+      "id": "fldnLF0qC7T9SuR7o",
+      "name": "⭐️ What action items does the 7FA team need to do and what reminders are needed?",
+      "type": "richText",
+      "options": null
+    },
+    {
+      "id": "fldfddmy70xoDEfWT",
+      "name": "📣 7FA Team Discussion",
+      "type": "checkbox",
+      "options": null
+    },
+    {
+      "id": "fld3rvkzM7zXunGOt",
+      "name": "📌 Tasks",
+      "type": "multipleRecordLinks",
+      "options": null
+    },
+    {
+      "id": "fldE89gx4vMV4uooh",
+      "name": "⭐️ Status (from 🧔 Client)",
+      "type": "multipleLookupValues",
+      "options": null
+    },
+    {
+      "id": "fldVK2AafZClLcVTi",
+      "name": "🗓 Re enrolment effective date",
+      "type": "date",
+      "options": null
+    },
+    {
+      "id": "fld4OBUx1xArGkzub",
+      "name": "❓ Enrolling for another year?",
+      "type": "singleSelect",
+      "options": null
+    },
+    {
+      "id": "fld6E3vkfHPv130vW",
+      "name": "💳 Payment Plan or Pay in Full Info (please be detailed with the ACTUAL amount each time)",
+      "type": "multilineText",
+      "options": null
+    },
+    {
+      "id": "fldyzDIF5R2DhcVpb",
+      "name": "🏢 Team Name (from 🧔 Client)",
+      "type": "multipleLookupValues",
+      "options": null
+    },
+    {
+      "id": "fldqCiep29FlORlqg",
+      "name": "🌕 Month",
+      "type": "formula",
+      "options": null
+    },
+    {
+      "id": "fldrIybsCrE1xgiGs",
+      "name": "🔗 Dashboard (from 🧔 Client)",
+      "type": "multipleLookupValues",
+      "options": null
+    },
+    {
+      "id": "fld6fVauzR3j5FEVI",
+      "name": "🔗 Google Drive Link (from 🧔 Client)",
+      "type": "multipleLookupValues",
+      "options": null
+    },
+    {
+      "id": "fldocSGk9TBcg9wa1",
+      "name": "📊 FF (from 🧔 Client)",
+      "type": "multipleLookupValues",
+      "options": null
+    },
+    {
+      "id": "fldIzDPYOWUlSa8i2",
+      "name": "📊 FT (from 🧔 Client)",
+      "type": "multipleLookupValues",
+      "options": null
+    },
+    {
+      "id": "fldhRbChw5bFrxSfT",
+      "name": "📊 QS (from 🧔 Client)",
+      "type": "multipleLookupValues",
+      "options": null
+    },
+    {
+      "id": "fldte260Y0w2xRgQN",
+      "name": "📊 IM (from 🧔 Client)",
+      "type": "multipleLookupValues",
+      "options": null
+    },
+    {
+      "id": "fldwgrbKdZzhcdrdU",
+      "name": "📅 Start Date (from 🧔 Client)",
+      "type": "multipleLookupValues",
+      "options": null
+    },
+    {
+      "id": "fld8FBAoaFZ64eWkc",
+      "name": "📅 Offboard Date (from 🧔 Client)",
+      "type": "multipleLookupValues",
+      "options": null
+    },
+    {
+      "id": "fldDTuHoO8N8cS2HP",
+      "name": "📅 Next Quarterly Call Date (from 🧔 Client)",
+      "type": "multipleLookupValues",
+      "options": null
+    },
+    {
+      "id": "fldrEFSVSK7fjvvmS",
+      "name": "✉ Email (from 🧔 Client)",
+      "type": "multipleLookupValues",
+      "options": null
+    },
+    {
+      "id": "fldMLQkCcuHqtr0a8",
+      "name": "Re-enrolment Process Completed",
+      "type": "singleSelect",
+      "options": null
+    },
+    {
+      "id": "fld5h9gChsorPgTFc",
+      "name": "📈 Data",
+      "type": "multipleRecordLinks",
+      "options": null
+    },
+    {
+      "id": "fldxD93USooC8pFXx",
+      "name": "🌎 Year",
+      "type": "formula",
+      "options": null
+    },
+    {
+      "id": "fldcIGEkUCZseooYz",
+      "name": "Created",
+      "type": "createdTime",
+      "options": null
+    },
+    {
+      "id": "fldTiZYLLAYxWFCVO",
+      "name": "🎁 Offer (from 🧔 Client)",
+      "type": "multipleLookupValues",
+      "options": null
+    },
+    {
+      "id": "fld7cN0GEwPwDwRCk",
+      "name": "Record ID (from 🧔 Client)",
+      "type": "multipleLookupValues",
+      "options": null
+    },
+    {
+      "id": "fldxgSioiSNnGYulA",
+      "name": "📝 Action Items for Member",
+      "type": "richText",
+      "options": null
+    },
+    {
+      "id": "fldlU9nnvwPlWXz2i",
+      "name": "📝 Action Items for Coach",
+      "type": "richText",
+      "options": null
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "tableId": "tblkA01M5T4taAV3C",
+  "name": "Setters",
+  "fields": [
+    {
+      "id": "fldeH07STGHFR805d",
+      "name": "👦 Name",
+      "type": "singleLineText",
+      "options": null
+    },
+    {
+      "id": "fldemn6o2RvLHb2Zv",
+      "name": "💰 Acuity Report",
+      "type": "multipleRecordLinks",
+      "options": null
+    },
+    {
+      "id": "fldd99lPjVJkt0zuw",
+      "name": "☎️ Call Result (from 💰 Acuity Report)",
+      "type": "multipleLookupValues",
+      "options": null
+    },
+    {
+      "id": "fldB8VSehqGvcuF59",
+      "name": "Call Type (from 💰 Acuity Report)",
+      "type": "multipleLookupValues",
+      "options": null
+    },
+    {
+      "id": "fldpTbLVXWc6fpQ8E",
+      "name": "Date of Call (from 💰 Acuity Report)",
+      "type": "multipleLookupValues",
+      "options": null
+    },
+    {
+      "id": "fldiuP8wx6UnUHMFE",
+      "name": "Booked with",
+      "type": "singleLineText",
+      "options": null
+    },
+    {
+      "id": "fldbLwb62fLQhn4Fn",
+      "name": "🗓 Date of Call",
+      "type": "date",
+      "options": null
+    },
+    {
+      "id": "fldW9bTckSC4qny9V",
+      "name": "📚 Type of Call Booked",
+      "type": "singleSelect",
+      "options": null
+    },
+    {
+      "id": "fld7f2unmZmHBBQpG",
+      "name": "🗓 Form Submission Date",
+      "type": "createdTime",
+      "options": null
+    },
+    {
+      "id": "fldX7VdbDZV5YzjqI",
+      "name": "🗓 Submission Date From Prospecting",
+      "type": "date",
+      "options": null
+    },
+    {
+      "id": "fldBjHMiAk9oQFjjN",
+      "name": "Submission Date",
+      "type": "formula",
+      "options": null
+    },
+    {
+      "id": "fldaYKMIxXHVF1Rqg",
+      "name": "📧 Email",
+      "type": "email",
+      "options": null
+    },
+    {
+      "id": "fldrjnlZs49GkM010",
+      "name": "📞 Phone Number",
+      "type": "phoneNumber",
+      "options": null
+    },
+    {
+      "id": "fldWfhAlecEUTU7Bw",
+      "name": "💰 Program Interested In",
+      "type": "singleSelect",
+      "options": null
+    },
+    {
+      "id": "fldm8OEvcANdLSS1M",
+      "name": "📝 Notes",
+      "type": "multilineText",
+      "options": null
+    },
+    {
+      "id": "fldVk8POaXCzc9x2G",
+      "name": "Setter Name",
+      "type": "singleLineText",
+      "options": null
+    },
+    {
+      "id": "fldjk2I9X8FPwJfsF",
+      "name": "Month",
+      "type": "formula",
+      "options": null
+    },
+    {
+      "id": "fldID5lP5psB8iV2I",
+      "name": "Type",
+      "type": "singleSelect",
+      "options": null
+    }
+  ]
+}

@@ -1,0 +1,702 @@
+{
+  "tableId": "tblDRib1dbIdUstuR",
+  "name": "🎁 Offers",
+  "fields": [
+    {
+      "id": "fldIS4Fc4XwlF5pyO",
+      "name": "👦 Name",
+      "type": "singleLineText",
+      "options": null
+    },
+    {
+      "id": "flduPCNWTuW2vqPjF",
+      "name": "📸 Logo",
+      "type": "multipleAttachments",
+      "options": null
+    },
+    {
+      "id": "fldiXxVAgBu9tp7fR",
+      "name": "📦 Offer Type",
+      "type": "singleSelect",
+      "options": null
+    },
+    {
+      "id": "fldAdHrs0Tp4VoG9S",
+      "name": "⭐️ Status",
+      "type": "singleSelect",
+      "options": null
+    },
+    {
+      "id": "fldXF34NJTD0Amqx9",
+      "name": "⏱️ Length",
+      "type": "singleSelect",
+      "options": null
+    },
+    {
+      "id": "fldqEILWMFXbW4cuy",
+      "name": "🏦 PIF Price",
+      "type": "currency",
+      "options": null
+    },
+    {
+      "id": "fldXwLeexBHBjRpDX",
+      "name": "💰 PP Down",
+      "type": "currency",
+      "options": null
+    },
+    {
+      "id": "fldg84ZoDjPfvtPUL",
+      "name": "💵 PP Price",
+      "type": "currency",
+      "options": null
+    },
+    {
+      "id": "fldVyXKGkGEshanO1",
+      "name": "🧾 Selling",
+      "type": "singleSelect",
+      "options": null
+    },
+    {
+      "id": "fldtuTSSsl9hzyXR1",
+      "name": "💸 Sales Page",
+      "type": "url",
+      "options": null
+    },
+    {
+      "id": "fldALasnyaLt3TsXz",
+      "name": "📝  Onboarding",
+      "type": "url",
+      "options": null
+    },
+    {
+      "id": "fldDU32i3vVbqtE0T",
+      "name": "👨‍👨‍👦‍👦  Community",
+      "type": "url",
+      "options": null
+    },
+    {
+      "id": "fldS9b0BpniUaYEou",
+      "name": "🗣  Referral Partners",
+      "type": "url",
+      "options": null
+    },
+    {
+      "id": "fldcndjGJld9G9bEy",
+      "name": "🤝  Marketing Community",
+      "type": "url",
+      "options": null
+    },
+    {
+      "id": "fldUzlebcmnVRCeAs",
+      "name": "🚀 Launch Date",
+      "type": "date",
+      "options": null
+    },
+    {
+      "id": "fldA8qWCUul9iAY50",
+      "name": "🧔 Clients",
+      "type": "multipleRecordLinks",
+      "options": null
+    },
+    {
+      "id": "fldbUSvkSkowyc1GU",
+      "name": "🎁 Deliverables",
+      "type": "richText",
+      "options": null
+    },
+    {
+      "id": "fldkk4zLXyinD9rT5",
+      "name": "🎉 Bonuses",
+      "type": "richText",
+      "options": null
+    },
+    {
+      "id": "fldcqIezV65LbV1dp",
+      "name": "☎️ Calls",
+      "type": "richText",
+      "options": null
+    },
+    {
+      "id": "fldAoDVPEKW3YU4r8",
+      "name": "✅ Guarantee",
+      "type": "richText",
+      "options": null
+    },
+    {
+      "id": "fldWkedMNBPVljzsn",
+      "name": "FAQ",
+      "type": "richText",
+      "options": null
+    },
+    {
+      "id": "fldpUrZ56WXCbV1AP",
+      "name": "🌴 Events",
+      "type": "singleLineText",
+      "options": null
+    },
+    {
+      "id": "fldNRhNyaCRzW0wDF",
+      "name": "👨‍👨‍👦‍👦 Group Ratios",
+      "type": "richText",
+      "options": null
+    },
+    {
+      "id": "fldyQv2Pjohzzoycs",
+      "name": "🤝 Support",
+      "type": "multipleSelects",
+      "options": null
+    },
+    {
+      "id": "fldsP0LLWHBMYtMzR",
+      "name": "⏰ Support Time",
+      "type": "singleSelect",
+      "options": null
+    },
+    {
+      "id": "fldjnrlUyQ4wqBRKU",
+      "name": "Payment Plan",
+      "type": "richText",
+      "options": null
+    },
+    {
+      "id": "fldxwlcvPUsUTtCVa",
+      "name": "Seats",
+      "type": "number",
+      "options": null
+    },
+    {
+      "id": "fldS2GmDPRnN2Z1ER",
+      "name": "🔗 Payment Link",
+      "type": "url",
+      "options": null
+    },
+    {
+      "id": "fldd5OmNyJtk5UkLL",
+      "name": "Messenger",
+      "type": "url",
+      "options": null
+    },
+    {
+      "id": "fldRkmxUlfaQXYbF1",
+      "name": "Masterclass",
+      "type": "url",
+      "options": null
+    },
+    {
+      "id": "fld1VuQwAxw6gZpgl",
+      "name": "🧠 ONE Belief",
+      "type": "richText",
+      "options": null
+    },
+    {
+      "id": "fldt6LHvvyj6gO0Wu",
+      "name": "🤔 Difference",
+      "type": "richText",
+      "options": null
+    },
+    {
+      "id": "fldsXXLna82SQtLQx",
+      "name": "🏆 Real",
+      "type": "richText",
+      "options": null
+    },
+    {
+      "id": "fldz3r22k6GXoa7AG",
+      "name": "🚧 Roadblocks",
+      "type": "richText",
+      "options": null
+    },
+    {
+      "id": "fldvzuTz5VEQGrcSI",
+      "name": "👿 Blame",
+      "type": "richText",
+      "options": null
+    },
+    {
+      "id": "fldJ3SVkkJh0kaXHj",
+      "name": "💰 Now",
+      "type": "richText",
+      "options": null
+    },
+    {
+      "id": "fldGHHQRlPfdA8ECY",
+      "name": "🎥 Trust",
+      "type": "richText",
+      "options": null
+    },
+    {
+      "id": "fldxgIFDu4edBNjgG",
+      "name": "📌 How",
+      "type": "richText",
+      "options": null
+    },
+    {
+      "id": "fldlkD6t9RZN1y1BW",
+      "name": "🎬 Get Started",
+      "type": "richText",
+      "options": null
+    },
+    {
+      "id": "fldR6Q8VXPz1sh5gY",
+      "name": "👐 Lose",
+      "type": "richText",
+      "options": null
+    },
+    {
+      "id": "fldQahGTJ56jlghvs",
+      "name": "Enough Time Objection",
+      "type": "richText",
+      "options": null
+    },
+    {
+      "id": "fld9WxC6iXPOsU3Dk",
+      "name": "Money Objection",
+      "type": "richText",
+      "options": null
+    },
+    {
+      "id": "fld2FMI5zFMjNi8hT",
+      "name": "Decision Maker Objection",
+      "type": "richText",
+      "options": null
+    },
+    {
+      "id": "fldDTp3nZ8CP2z5lN",
+      "name": "Wrong Time Objection",
+      "type": "richText",
+      "options": null
+    },
+    {
+      "id": "fld5uTI1Cn7F4Z7W3",
+      "name": "Same Thing Objection",
+      "type": "richText",
+      "options": null
+    },
+    {
+      "id": "fldHpG6qGfOq5aSKV",
+      "name": "Students",
+      "type": "singleLineText",
+      "options": null
+    },
+    {
+      "id": "fldgzlT3cjR1uudaK",
+      "name": "TRP Vision",
+      "type": "multipleRecordLinks",
+      "options": null
+    },
+    {
+      "id": "flddBYm2wVkDBwia8",
+      "name": "👨 Niche",
+      "type": "richText",
+      "options": null
+    },
+    {
+      "id": "fldi23W1NeAYzWr8J",
+      "name": "Free Course",
+      "type": "url",
+      "options": null
+    },
+    {
+      "id": "fldFY51RF9n2egAoF",
+      "name": "Supplemental Links",
+      "type": "richText",
+      "options": null
+    },
+    {
+      "id": "fldaW3J6NpFgstAQe",
+      "name": "✍️ One-Liners",
+      "type": "richText",
+      "options": null
+    },
+    {
+      "id": "fldKsFg3Wi6c9P08I",
+      "name": "❤️ Purpose",
+      "type": "richText",
+      "options": null
+    },
+    {
+      "id": "fld0UZNFhvUAYmgvy",
+      "name": "😳 Problems",
+      "type": "richText",
+      "options": null
+    },
+    {
+      "id": "fldERG4oVP6Kp7UWH",
+      "name": "Testimonials",
+      "type": "url",
+      "options": null
+    },
+    {
+      "id": "fldenCKJViN8CMl7e",
+      "name": "Recession Objections",
+      "type": "richText",
+      "options": null
+    },
+    {
+      "id": "fldRsi8Ra3O63MW5S",
+      "name": "Assets",
+      "type": "richText",
+      "options": null
+    },
+    {
+      "id": "fldIEeHcQw3HXK0iM",
+      "name": "Benefits",
+      "type": "richText",
+      "options": null
+    },
+    {
+      "id": "fldP4CEAqChXpNNFe",
+      "name": "🫵 This is for you if...",
+      "type": "richText",
+      "options": null
+    },
+    {
+      "id": "fldMXl5DPTYpqIxOz",
+      "name": "🏦 PIF",
+      "type": "number",
+      "options": null
+    },
+    {
+      "id": "fld5my44Qs9sgs4Ou",
+      "name": "💵 Total Revenue",
+      "type": "formula",
+      "options": null
+    },
+    {
+      "id": "fld9YXbXTQK90whts",
+      "name": "☎️ Sales Calls",
+      "type": "formula",
+      "options": null
+    },
+    {
+      "id": "fldRlTr6Ob9N3BRd7",
+      "name": "😯 Scarcity",
+      "type": "richText",
+      "options": null
+    },
+    {
+      "id": "fld2rn87zTUGKcITT",
+      "name": "😟 Urgency",
+      "type": "richText",
+      "options": null
+    },
+    {
+      "id": "flds8Bzj7SeXBVN1Z",
+      "name": "💰 Min Income Level",
+      "type": "currency",
+      "options": null
+    },
+    {
+      "id": "fldC7oAUlzsSUOBwi",
+      "name": "🏦 Max Income Level",
+      "type": "currency",
+      "options": null
+    },
+    {
+      "id": "fldCuzmo2oejB8Vz1",
+      "name": "😖 Current Situation",
+      "type": "richText",
+      "options": null
+    },
+    {
+      "id": "fldPS6WKUKJbEA4U7",
+      "name": "🤗 Desired Situation",
+      "type": "richText",
+      "options": null
+    },
+    {
+      "id": "fldwsuSGFNeN5Psnj",
+      "name": "🎁 Big Promise",
+      "type": "richText",
+      "options": null
+    },
+    {
+      "id": "fldq5twzBs1i24Y3I",
+      "name": "😤 Anger",
+      "type": "richText",
+      "options": null
+    },
+    {
+      "id": "fldgduyzdZP4iwvbW",
+      "name": "😞 Failed",
+      "type": "richText",
+      "options": null
+    },
+    {
+      "id": "fld7RJuOJclkhzEdA",
+      "name": "😩 Frustrations",
+      "type": "richText",
+      "options": null
+    },
+    {
+      "id": "fldvkY5Fd03s44qT9",
+      "name": "📈 Trends",
+      "type": "richText",
+      "options": null
+    },
+    {
+      "id": "fldHfPb30DOEDwQBg",
+      "name": "😱 Fear",
+      "type": "richText",
+      "options": null
+    },
+    {
+      "id": "fld301ziMNXdhI8NW",
+      "name": "💔 Emotions",
+      "type": "richText",
+      "options": null
+    },
+    {
+      "id": "flddBKL851EmDVauZ",
+      "name": "📆 PP",
+      "type": "number",
+      "options": null
+    },
+    {
+      "id": "fldJxS3Zd54rsjVmz",
+      "name": "💰 New Cash",
+      "type": "formula",
+      "options": null
+    },
+    {
+      "id": "fldS7FhVYV1WIRaHq",
+      "name": "👬 Total Sales",
+      "type": "formula",
+      "options": null
+    },
+    {
+      "id": "fldycDzXcZL44gzHe",
+      "name": "👨‍👨‍👦‍👦 Community",
+      "type": "richText",
+      "options": null
+    },
+    {
+      "id": "fldTX1gnsbNAeCeEX",
+      "name": "🎥 Content",
+      "type": "richText",
+      "options": null
+    },
+    {
+      "id": "fldK5KJhPWibSjHwU",
+      "name": "🏆 Time to Value",
+      "type": "richText",
+      "options": null
+    },
+    {
+      "id": "fldAKsqrdXbTXHT5f",
+      "name": "❤️ Wins",
+      "type": "multipleRecordLinks",
+      "options": null
+    },
+    {
+      "id": "fldGvdkbPRfggP3ik",
+      "name": "💵 Paid Ads",
+      "type": "singleLineText",
+      "options": null
+    },
+    {
+      "id": "fldX0aILuVYy0qIEL",
+      "name": "🌪️ Funnels copy",
+      "type": "singleLineText",
+      "options": null
+    },
+    {
+      "id": "fldVD8exNWsvYSv6C",
+      "name": "🌪️ Funnels copy",
+      "type": "singleLineText",
+      "options": null
+    },
+    {
+      "id": "fldJEkmNlF18VjPT4",
+      "name": "🪨 Core Components",
+      "type": "richText",
+      "options": null
+    },
+    {
+      "id": "fld4c0bVdSE3fdA1K",
+      "name": "🧾 Sales One-Sheeter",
+      "type": "url",
+      "options": null
+    },
+    {
+      "id": "fldZbKJsMrok9gp62",
+      "name": "❌ This is not for you if...",
+      "type": "richText",
+      "options": null
+    },
+    {
+      "id": "fld0WzEc9A972kFHh",
+      "name": "🧠 Brain Dump",
+      "type": "richText",
+      "options": null
+    },
+    {
+      "id": "fld6GOh6KbNn2KqSy",
+      "name": "📈 Stages",
+      "type": "richText",
+      "options": null
+    },
+    {
+      "id": "fld2GdQADMGifSVck",
+      "name": "🎬 Start",
+      "type": "richText",
+      "options": null
+    },
+    {
+      "id": "fld4x3kzIS48sLUSe",
+      "name": "🏁 Finish",
+      "type": "richText",
+      "options": null
+    },
+    {
+      "id": "fldFbGW5jfCvNCvKW",
+      "name": "🎶 Quotes",
+      "type": "richText",
+      "options": null
+    },
+    {
+      "id": "fldIlv5VBCcKRYBYg",
+      "name": "🔢 Study / Statistic",
+      "type": "richText",
+      "options": null
+    },
+    {
+      "id": "fldnqCE68ZwBI5Kya",
+      "name": "🎥 Testimonials",
+      "type": "multipleRecordLinks",
+      "options": null
+    },
+    {
+      "id": "fldJPYratkAn75qiM",
+      "name": "🎥 Training Headlines",
+      "type": "multilineText",
+      "options": null
+    },
+    {
+      "id": "fldRpXeymouhIZIdK",
+      "name": "🤝 Included",
+      "type": "richText",
+      "options": null
+    },
+    {
+      "id": "fldabj64Fns2y1d2X",
+      "name": "❌ This is Not for You If..",
+      "type": "richText",
+      "options": null
+    },
+    {
+      "id": "fldGYVQ3ZwK2XaR5E",
+      "name": "🔬 Research",
+      "type": "singleLineText",
+      "options": null
+    },
+    {
+      "id": "fldrZzVbhNDlcrDyX",
+      "name": "📖 Stories",
+      "type": "richText",
+      "options": null
+    },
+    {
+      "id": "fldEdUvm1kf9qINSi",
+      "name": "🔗 Micro Scripts",
+      "type": "richText",
+      "options": null
+    },
+    {
+      "id": "fld9HWvr5pjcKk901",
+      "name": "🎂 Metaphors",
+      "type": "richText",
+      "options": null
+    },
+    {
+      "id": "fldTzXZrlXs4wAYHW",
+      "name": "💻 ChatGPT",
+      "type": "singleLineText",
+      "options": null
+    },
+    {
+      "id": "fld2rW1azgZUitNTr",
+      "name": "🧠 Beliefs",
+      "type": "richText",
+      "options": null
+    },
+    {
+      "id": "fldp6uCH70gWprjeH",
+      "name": "❤️ Trust",
+      "type": "richText",
+      "options": null
+    },
+    {
+      "id": "fld3LbbFpiWxgv6K6",
+      "name": "🧠 Identity",
+      "type": "singleLineText",
+      "options": null
+    },
+    {
+      "id": "fldcNfIhEbnt528VV",
+      "name": "💰 Prospecting",
+      "type": "singleLineText",
+      "options": null
+    },
+    {
+      "id": "fldQTVC9lfrgIy07i",
+      "name": "🌪️ Funnels",
+      "type": "singleLineText",
+      "options": null
+    },
+    {
+      "id": "fldbS512CmPsFXEl1",
+      "name": "🧔‍♂️ Avatar",
+      "type": "richText",
+      "options": null
+    },
+    {
+      "id": "fldIuOwzN570kqU6m",
+      "name": "🏆 Methodologies",
+      "type": "singleLineText",
+      "options": null
+    },
+    {
+      "id": "fldb4dy6GVKKKOi5L",
+      "name": "🏆 Solutions Overview",
+      "type": "richText",
+      "options": null
+    },
+    {
+      "id": "fldNsqr5BsrDqm3jE",
+      "name": "💪 Success Stories",
+      "type": "richText",
+      "options": null
+    },
+    {
+      "id": "fld9XQHXu0Rc0fOsl",
+      "name": "📊 Stages",
+      "type": "richText",
+      "options": null
+    },
+    {
+      "id": "fldaJJYBnlyh6vuc8",
+      "name": "👨‍💼 Business",
+      "type": "multipleRecordLinks",
+      "options": null
+    },
+    {
+      "id": "fldEsRwLiiL9bpQiD",
+      "name": "🧾 SOPs",
+      "type": "singleLineText",
+      "options": null
+    },
+    {
+      "id": "fldCPCzKXV10jeN7D",
+      "name": "☎️ Sales Call",
+      "type": "singleSelect",
+      "options": null
+    },
+    {
+      "id": "fld7TN5Tzxr9bItyd",
+      "name": "🏦Finance copy",
+      "type": "multipleRecordLinks",
+      "options": null
+    }
+  ]
+}

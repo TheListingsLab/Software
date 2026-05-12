@@ -1,0 +1,234 @@
+{
+  "tableId": "tblbBebqfsF2cwKuQ",
+  "name": "💰 Acuity Report",
+  "fields": [
+    {
+      "id": "fldhiVjwC1PIYvVdf",
+      "name": "Name",
+      "type": "singleLineText",
+      "options": null
+    },
+    {
+      "id": "flddHH7MyIVG8yRu2",
+      "name": "Date of Call",
+      "type": "date",
+      "options": null
+    },
+    {
+      "id": "flddusoHR65K4NR80",
+      "name": "Date Created",
+      "type": "createdTime",
+      "options": null
+    },
+    {
+      "id": "fldDfCRCNFj5GFufI",
+      "name": "☎️ Call Type",
+      "type": "singleSelect",
+      "options": null
+    },
+    {
+      "id": "fldQkVUTwT3Wtw8GR",
+      "name": "☎️ Call Result",
+      "type": "singleSelect",
+      "options": null
+    },
+    {
+      "id": "fldYv8eKqLL3Qx6dG",
+      "name": "☎️💰 Sales Call Results",
+      "type": "multipleRecordLinks",
+      "options": null
+    },
+    {
+      "id": "fldMbnt5lqzIAQpFw",
+      "name": "Sales Responsibility",
+      "type": "singleCollaborator",
+      "options": null
+    },
+    {
+      "id": "fldThSypYgEhpRXoV",
+      "name": "Booked with",
+      "type": "singleLineText",
+      "options": null
+    },
+    {
+      "id": "fldbm8IyIPpTglxBH",
+      "name": "Time of Call (EST)",
+      "type": "singleLineText",
+      "options": null
+    },
+    {
+      "id": "fldnXDT9kyDb1BVnA",
+      "name": "Source of Booking",
+      "type": "singleSelect",
+      "options": null
+    },
+    {
+      "id": "fld7YtOPgY9l7V5Fn",
+      "name": "Email",
+      "type": "email",
+      "options": null
+    },
+    {
+      "id": "fldnQl6EyUhibB30h",
+      "name": "Phone Number",
+      "type": "phoneNumber",
+      "options": null
+    },
+    {
+      "id": "fldD9mxz9W9nEN9BD",
+      "name": "Acuity ID",
+      "type": "singleLineText",
+      "options": null
+    },
+    {
+      "id": "fldmtk6LsExzKdQ9c",
+      "name": "📈 Data",
+      "type": "multipleRecordLinks",
+      "options": null
+    },
+    {
+      "id": "fld4jHIYc2Rw0O7yS",
+      "name": "🌕 Call Month",
+      "type": "formula",
+      "options": null
+    },
+    {
+      "id": "fldvsZlHD40hqkuIG",
+      "name": "No Show Formula",
+      "type": "formula",
+      "options": null
+    },
+    {
+      "id": "fldRf2qJ3yB27OYUL",
+      "name": "Reschedule Formula",
+      "type": "formula",
+      "options": null
+    },
+    {
+      "id": "fldPHEIgyZ1wL3T28",
+      "name": "Cancelled Formula",
+      "type": "formula",
+      "options": null
+    },
+    {
+      "id": "fld40Pgrz5wC9h8Sg",
+      "name": "Notes",
+      "type": "multilineText",
+      "options": null
+    },
+    {
+      "id": "fld8Bw9gN2LJNDTTT",
+      "name": "⚙️ KPI Link",
+      "type": "multipleRecordLinks",
+      "options": null
+    },
+    {
+      "id": "fldItwD7yk0TTwpHt",
+      "name": "AM/PM",
+      "type": "formula",
+      "options": null
+    },
+    {
+      "id": "fld7W0glSU7Dse0Bh",
+      "name": "Set By",
+      "type": "multipleCollaborators",
+      "options": null
+    },
+    {
+      "id": "fldHbH8F6z67a0BMV",
+      "name": "Call Type For Reporting",
+      "type": "formula",
+      "options": null
+    },
+    {
+      "id": "fldeXUSvKsnBvfAsZ",
+      "name": "🌎 Call Year",
+      "type": "formula",
+      "options": null
+    },
+    {
+      "id": "fldgBVgFZm5vjVKxv",
+      "name": "Set By Name Fx",
+      "type": "formula",
+      "options": null
+    },
+    {
+      "id": "fldZbCgjON1a7Q3Ek",
+      "name": "Date Call Was Booked",
+      "type": "createdTime",
+      "options": null
+    },
+    {
+      "id": "fldv1gYbpKYw0J6v0",
+      "name": "Setters",
+      "type": "multipleRecordLinks",
+      "options": null
+    },
+    {
+      "id": "fldNTgBgs0wzxWcui",
+      "name": "📞 Call Type (from ☎️💰 Sales Call Results)",
+      "type": "multipleLookupValues",
+      "options": null
+    },
+    {
+      "id": "fldKAeLLNu6AKBRNa",
+      "name": "🧔 Name (from ☎️💰 Sales Call Results)",
+      "type": "multipleLookupValues",
+      "options": null
+    },
+    {
+      "id": "fldPtOkYBPn4YyLyX",
+      "name": "Does this call have a disc call",
+      "type": "multipleRecordLinks",
+      "options": null
+    },
+    {
+      "id": "fldfkRMmirrZMahR8",
+      "name": "Call Type (from Does this call have a disc call)",
+      "type": "multipleLookupValues",
+      "options": null
+    },
+    {
+      "id": "fldAMlyMTtakMvgUs",
+      "name": "Setters (from Does this call have a disc call)",
+      "type": "multipleLookupValues",
+      "options": null
+    },
+    {
+      "id": "fldk5GNZ6XQZD69VH",
+      "name": "Setters (from Does this call have a disc call) 2",
+      "type": "multipleLookupValues",
+      "options": null
+    },
+    {
+      "id": "fldR3qlN6jE4fo79A",
+      "name": "Set By (from Does this call have a disc call)",
+      "type": "multipleLookupValues",
+      "options": null
+    },
+    {
+      "id": "fldXlpOuB7LEnEoke",
+      "name": "Date of Call (from Does this call have a disc call)",
+      "type": "multipleLookupValues",
+      "options": null
+    },
+    {
+      "id": "fldLeFhxHR0AKrgSf",
+      "name": "📞 Call Result (from ☎️💰 Sales Call Results)",
+      "type": "multipleLookupValues",
+      "options": null
+    },
+    {
+      "id": "fldwcc3WaYnRV1uQ9",
+      "name": "Setter Name (from Setters)",
+      "type": "multipleLookupValues",
+      "options": null
+    },
+    {
+      "id": "fldffDZBJeRf6IAP3",
+      "name": "Month of Call",
+      "type": "singleSelect",
+      "options": null
+    }
+  ]
+}

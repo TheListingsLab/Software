@@ -1,0 +1,132 @@
+{
+  "tableId": "tblEoYkZnwUY4Kk3B",
+  "name": "💵 Payments",
+  "fields": [
+    {
+      "id": "fldDmK4SAOvX1iS7o",
+      "name": "🧔 Name",
+      "type": "singleLineText",
+      "options": null
+    },
+    {
+      "id": "fld4fan8HtckPXpou",
+      "name": "Amount Paid",
+      "type": "currency",
+      "options": null
+    },
+    {
+      "id": "fld0Z6CuuUKIEQqOm",
+      "name": "📆 Date and Time From Stripe",
+      "type": "dateTime",
+      "options": null
+    },
+    {
+      "id": "fldNdNq7KarcUI7r0",
+      "name": "Description",
+      "type": "singleLineText",
+      "options": null
+    },
+    {
+      "id": "fldcwu4YH0b7VFBQe",
+      "name": "Email",
+      "type": "singleLineText",
+      "options": null
+    },
+    {
+      "id": "fldnIT3Qv0rgZYjln",
+      "name": "Month Formula",
+      "type": "formula",
+      "options": null
+    },
+    {
+      "id": "fld5NnZX1bRBLuJRw",
+      "name": "Month",
+      "type": "singleSelect",
+      "options": null
+    },
+    {
+      "id": "fld2N8L6z7Gq1rtfk",
+      "name": "Notes Internal",
+      "type": "singleLineText",
+      "options": null
+    },
+    {
+      "id": "fldQ2WU5iXtCA1WQF",
+      "name": "📈 P&L Link",
+      "type": "multipleRecordLinks",
+      "options": null
+    },
+    {
+      "id": "flddDh7NBesTPOO2K",
+      "name": "Program (From Finance) (from 📈 P&L Link)",
+      "type": "multipleLookupValues",
+      "options": null
+    },
+    {
+      "id": "fld9JzsKB2aoyi7W2",
+      "name": "📦 Product Name (from 📈 P&L Link)",
+      "type": "multipleLookupValues",
+      "options": null
+    },
+    {
+      "id": "fldFXct0Jmhrc2IRs",
+      "name": "📆 Date of Payment",
+      "type": "date",
+      "options": null
+    },
+    {
+      "id": "fldvdKeOO4Wi5WxJU",
+      "name": "Amount Refunded",
+      "type": "currency",
+      "options": null
+    },
+    {
+      "id": "fldPBtDFORIxcOyRM",
+      "name": "Charge Fee",
+      "type": "currency",
+      "options": null
+    },
+    {
+      "id": "fldSmhuZu3z0U05Wr",
+      "name": "Status",
+      "type": "singleLineText",
+      "options": null
+    },
+    {
+      "id": "fldyhyfR40VsEacoz",
+      "name": "Seller Message",
+      "type": "singleLineText",
+      "options": null
+    },
+    {
+      "id": "fldpIjIQCIXi5TnjU",
+      "name": "Customer Description",
+      "type": "singleLineText",
+      "options": null
+    },
+    {
+      "id": "fldAM5AlEk5TndwPg",
+      "name": "Receipt URL",
+      "type": "singleLineText",
+      "options": null
+    },
+    {
+      "id": "fldKIMUcd86RixBK1",
+      "name": "💰 Total Amount",
+      "type": "formula",
+      "options": null
+    },
+    {
+      "id": "fldVzGhVmJbuuNKlx",
+      "name": "Count",
+      "type": "formula",
+      "options": null
+    },
+    {
+      "id": "fldwpmToQo1gDMNWA",
+      "name": "Reviewed",
+      "type": "singleSelect",
+      "options": null
+    }
+  ]
+}
