@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Sales Dashboard</title>
+<title>Sales KPI Dashboard</title>
 <script src="vendor/chart.umd.min.js"></script>
 <style>
   :root {
@@ -20,37 +20,53 @@
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-  header { display: flex; align-items: center; justify-content: space-between; padding: 18px 24px; border-bottom: 1px solid var(--line); }
+  header { padding: 16px 24px 0; border-bottom: 1px solid var(--line); }
+  .head-row { display: flex; align-items: center; justify-content: space-between; padding-bottom: 12px; }
   header h1 { font-size: 18px; margin: 0; font-weight: 600; letter-spacing: 0.2px; }
   header .meta { color: var(--muted); font-size: 12px; }
-  main { padding: 20px 24px 40px; max-width: 1500px; margin: 0 auto; }
-  .filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+  nav.tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+  nav.tabs button {
+    background: transparent; color: var(--muted); border: none; border-bottom: 2px solid transparent;
+    padding: 10px 14px; cursor: pointer; font-size: 13px; font-weight: 500;
+  }
+  nav.tabs button:hover { color: var(--text); }
+  nav.tabs button.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  main { padding: 18px 24px 40px; max-width: 1500px; margin: 0 auto; }
+  .filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; align-items: end; }
   .filters label { display: flex; flex-direction: column; gap: 4px; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
   .filters select, .filters input {
     background: var(--panel); color: var(--text); border: 1px solid var(--line);
     padding: 7px 10px; border-radius: 6px; font-size: 13px; min-width: 140px;
   }
   .filters button {
-    align-self: end; background: var(--panel-2); color: var(--text); border: 1px solid var(--line);
+    background: var(--panel-2); color: var(--text); border: 1px solid var(--line);
     padding: 8px 14px; border-radius: 6px; font-size: 13px; cursor: pointer;
   }
   .filters button:hover { border-color: var(--accent); }
+  .preset { display: inline-flex; gap: 4px; }
+  .preset button { padding: 6px 10px; }
 
   .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 20px; }
   .kpi { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
   .kpi .label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
   .kpi .value { font-size: 22px; font-weight: 600; margin-top: 4px; }
   .kpi .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .kpi.accent .value { color: var(--accent); }
+  .kpi.green .value { color: var(--green); }
+  .kpi.amber .value { color: var(--amber); }
 
   .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; }
-  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px 8px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px 10px; }
   .card h3 { margin: 0 0 8px; font-size: 13px; font-weight: 600; color: var(--text); letter-spacing: 0.2px; }
+  .card.s3 { grid-column: span 3; }
   .card.s4 { grid-column: span 4; }
   .card.s6 { grid-column: span 6; }
   .card.s8 { grid-column: span 8; }
   .card.s12 { grid-column: span 12; }
   .chart-wrap { position: relative; height: 260px; }
   .chart-wrap.tall { height: 320px; }
+  .chart-wrap.short { height: 200px; }
 
   table { width: 100%; border-collapse: collapse; font-size: 13px; }
   table th, table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
@@ -58,213 +74,469 @@
   table td.num, table th.num { text-align: right; font-variant-numeric: tabular-nums; }
   .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; background: var(--panel-2); font-size: 11px; color: var(--muted); }
   .empty { color: var(--muted); padding: 12px; font-style: italic; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
   @media (max-width: 1100px) {
-    .card.s4, .card.s6, .card.s8 { grid-column: span 12; }
+    .card.s3, .card.s4, .card.s6, .card.s8 { grid-column: span 12; }
   }
 </style>
 </head>
 <body>
 <header>
-  <div>
-    <h1>Sales Dashboard</h1>
-    <div class="meta" id="meta">Loading…</div>
+  <div class="head-row">
+    <div>
+      <h1>Sales KPI Dashboard</h1>
+      <div class="meta" id="meta">Loading…</div>
+    </div>
+    <div class="meta" id="ranges"></div>
   </div>
-  <div class="meta">Source: ☎️💰 Sales Call Results</div>
+  <nav class="tabs" id="tabs">
+    <button data-tab="overview" class="active">Overview</button>
+    <button data-tab="revenue">Revenue</button>
+    <button data-tab="sales-calls">Sales Calls</button>
+    <button data-tab="bookings">Bookings</button>
+    <button data-tab="setters">Setters</button>
+    <button data-tab="member-calls">Member Calls</button>
+    <button data-tab="offers">Offers</button>
+  </nav>
 </header>
 <main>
-  <div class="filters" id="filters">
+  <div class="filters">
     <label>From <input type="date" id="from" /></label>
     <label>To <input type="date" id="to" /></label>
-    <label>Closer <select id="closer"><option value="">All</option></select></label>
-    <label>Setter <select id="setter"><option value="">All</option></select></label>
-    <label>Source <select id="source"><option value="">All</option></select></label>
-    <label>Call Type <select id="callType"><option value="">All</option></select></label>
+    <div class="preset" id="preset">
+      <button data-range="30">30D</button>
+      <button data-range="90">90D</button>
+      <button data-range="365">1Y</button>
+      <button data-range="730">2Y</button>
+      <button data-range="all">All</button>
+    </div>
     <button id="reset">Reset</button>
   </div>
 
-  <div class="kpis" id="kpis"></div>
+  <!-- OVERVIEW -->
+  <section class="tab-panel active" data-tab="overview">
+    <div class="kpis" id="kpisOverview"></div>
+    <div class="grid">
+      <div class="card s8">
+        <h3>Revenue & Sales by Month</h3>
+        <div class="chart-wrap tall"><canvas id="chOverviewTrend"></canvas></div>
+      </div>
+      <div class="card s4">
+        <h3>Revenue by Program</h3>
+        <div class="chart-wrap tall"><canvas id="chOverviewProgram"></canvas></div>
+      </div>
+      <div class="card s6">
+        <h3>Sales Funnel (90D)</h3>
+        <div class="chart-wrap"><canvas id="chFunnel"></canvas></div>
+      </div>
+      <div class="card s6">
+        <h3>Top Closers (Revenue)</h3>
+        <div id="topClosers"></div>
+      </div>
+    </div>
+  </section>
 
-  <div class="grid">
-    <div class="card s8">
-      <h3>Revenue & Sales by Month</h3>
-      <div class="chart-wrap tall"><canvas id="chRevenue"></canvas></div>
+  <!-- REVENUE -->
+  <section class="tab-panel" data-tab="revenue">
+    <div class="kpis" id="kpisRevenue"></div>
+    <div class="grid">
+      <div class="card s8">
+        <h3>Monthly Revenue</h3>
+        <div class="chart-wrap tall"><canvas id="chRevMonth"></canvas></div>
+      </div>
+      <div class="card s4">
+        <h3>Revenue Mix by Program</h3>
+        <div class="chart-wrap tall"><canvas id="chRevProgram"></canvas></div>
+      </div>
+      <div class="card s6">
+        <h3>Daily Revenue (last 90d)</h3>
+        <div class="chart-wrap"><canvas id="chRevDaily"></canvas></div>
+      </div>
+      <div class="card s6">
+        <h3>Payment Status Breakdown</h3>
+        <div class="chart-wrap"><canvas id="chRevStatus"></canvas></div>
+      </div>
+      <div class="card s12">
+        <h3>Recent Successful Payments</h3>
+        <div id="recentPayments"></div>
+      </div>
     </div>
-    <div class="card s4">
-      <h3>Call Outcomes</h3>
-      <div class="chart-wrap tall"><canvas id="chOutcome"></canvas></div>
-    </div>
+  </section>
 
-    <div class="card s6">
-      <h3>Closer Leaderboard</h3>
-      <div id="closerTable"></div>
+  <!-- SALES CALLS -->
+  <section class="tab-panel" data-tab="sales-calls">
+    <div class="kpis" id="kpisSales"></div>
+    <div class="grid">
+      <div class="card s8">
+        <h3>Calls & Sales by Month</h3>
+        <div class="chart-wrap tall"><canvas id="chSalesTrend"></canvas></div>
+      </div>
+      <div class="card s4">
+        <h3>Call Outcomes</h3>
+        <div class="chart-wrap tall"><canvas id="chSalesOutcome"></canvas></div>
+      </div>
+      <div class="card s6">
+        <h3>Closer Leaderboard</h3>
+        <div id="closerTable"></div>
+      </div>
+      <div class="card s6">
+        <h3>Setter Leaderboard</h3>
+        <div id="setterTable"></div>
+      </div>
+      <div class="card s4">
+        <h3>Lead Sources</h3>
+        <div class="chart-wrap"><canvas id="chSalesSource"></canvas></div>
+      </div>
+      <div class="card s4">
+        <h3>Products Sold</h3>
+        <div class="chart-wrap"><canvas id="chSalesProduct"></canvas></div>
+      </div>
+      <div class="card s4">
+        <h3>Top Objections</h3>
+        <div class="chart-wrap"><canvas id="chSalesObjection"></canvas></div>
+      </div>
+      <div class="card s12">
+        <h3>Recent Sales</h3>
+        <div id="recentSales"></div>
+      </div>
     </div>
-    <div class="card s6">
-      <h3>Setter Leaderboard</h3>
-      <div id="setterTable"></div>
-    </div>
+  </section>
 
-    <div class="card s4">
-      <h3>Lead Sources</h3>
-      <div class="chart-wrap"><canvas id="chSource"></canvas></div>
+  <!-- BOOKINGS -->
+  <section class="tab-panel" data-tab="bookings">
+    <div class="kpis" id="kpisBookings"></div>
+    <div class="grid">
+      <div class="card s8">
+        <h3>Bookings by Month</h3>
+        <div class="chart-wrap tall"><canvas id="chBookMonth"></canvas></div>
+      </div>
+      <div class="card s4">
+        <h3>Outcome Distribution</h3>
+        <div class="chart-wrap tall"><canvas id="chBookOutcome"></canvas></div>
+      </div>
+      <div class="card s6">
+        <h3>Call Types Booked</h3>
+        <div class="chart-wrap"><canvas id="chBookType"></canvas></div>
+      </div>
+      <div class="card s6">
+        <h3>Booking Sources</h3>
+        <div class="chart-wrap"><canvas id="chBookSource"></canvas></div>
+      </div>
     </div>
-    <div class="card s4">
-      <h3>Products Sold</h3>
-      <div class="chart-wrap"><canvas id="chProduct"></canvas></div>
-    </div>
-    <div class="card s4">
-      <h3>Top Objections</h3>
-      <div class="chart-wrap"><canvas id="chObjection"></canvas></div>
-    </div>
+  </section>
 
-    <div class="card s12">
-      <h3>Recent Sales</h3>
-      <div id="recentTable"></div>
+  <!-- SETTERS -->
+  <section class="tab-panel" data-tab="setters">
+    <div class="kpis" id="kpisSetters"></div>
+    <div class="grid">
+      <div class="card s12">
+        <h3>Setter Leaderboard</h3>
+        <div id="setterLeaderboard"></div>
+      </div>
+      <div class="card s8">
+        <h3>Calls Booked by Month</h3>
+        <div class="chart-wrap tall"><canvas id="chSetterTrend"></canvas></div>
+      </div>
+      <div class="card s4">
+        <h3>Program Mix</h3>
+        <div class="chart-wrap tall"><canvas id="chSetterProgram"></canvas></div>
+      </div>
     </div>
-  </div>
+  </section>
+
+  <!-- MEMBER CALLS -->
+  <section class="tab-panel" data-tab="member-calls">
+    <div class="kpis" id="kpisMC"></div>
+    <div class="grid">
+      <div class="card s8">
+        <h3>Coaching Calls by Month</h3>
+        <div class="chart-wrap tall"><canvas id="chMCTrend"></canvas></div>
+      </div>
+      <div class="card s4">
+        <h3>Call Types</h3>
+        <div class="chart-wrap tall"><canvas id="chMCType"></canvas></div>
+      </div>
+      <div class="card s12">
+        <h3>Coach Load (calls in filter window)</h3>
+        <div id="coachTable"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFFERS -->
+  <section class="tab-panel" data-tab="offers">
+    <div class="kpis" id="kpisOffers"></div>
+    <div class="grid">
+      <div class="card s4">
+        <h3>Offers by Type</h3>
+        <div class="chart-wrap tall"><canvas id="chOfferType"></canvas></div>
+      </div>
+      <div class="card s4">
+        <h3>Offer Status</h3>
+        <div class="chart-wrap tall"><canvas id="chOfferStatus"></canvas></div>
+      </div>
+      <div class="card s4">
+        <h3>Price Distribution (PIF)</h3>
+        <div class="chart-wrap tall"><canvas id="chOfferPrice"></canvas></div>
+      </div>
+      <div class="card s12">
+        <h3>Offer Catalog</h3>
+        <div id="offerTable"></div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <script>
 const fmtMoney = n => (n == null ? '—' : '$' + Math.round(n).toLocaleString());
 const fmtPct = n => (Number.isFinite(n) ? (n * 100).toFixed(1) + '%' : '—');
 const palette = ['#6ea8fe','#3fbf7f','#f6b352','#ef5b6b','#b48cf2','#4cd6c1','#ff8a65','#9ccc65','#7e57c2','#26c6da','#ffca28','#ec407a'];
+const today = () => new Date().toISOString().slice(0,10);
+const daysAgo = n => { const d = new Date(); d.setDate(d.getDate() - n); return d.toISOString().slice(0,10); };
 
-let RAW = [];
+const STATE = {
+  sales: [], payments: [], bookings: [], setters: [], memberCalls: [], offers: [],
+  from: '', to: '', tab: 'overview',
+};
 const charts = {};
 
 async function load() {
-  const r = await fetch('data/sales.json');
-  RAW = await r.json();
+  const [sales, payments, bookings, setters, memberCalls, offers] = await Promise.all([
+    fetch('data/sales.json').then(r => r.json()),
+    fetch('data/payments.json').then(r => r.json()),
+    fetch('data/bookings.json').then(r => r.json()),
+    fetch('data/setters.json').then(r => r.json()),
+    fetch('data/member_calls.json').then(r => r.json()),
+    fetch('data/offers.json').then(r => r.json()),
+  ]);
+  Object.assign(STATE, { sales, payments, bookings, setters, memberCalls, offers });
+
+  const ranges = computeRanges();
+  document.getElementById('ranges').textContent =
+    `Payments through ${ranges.paymentsLast} · Sales calls through ${ranges.salesLast} · Bookings through ${ranges.bookingsLast}`;
+  document.getElementById('meta').textContent =
+    `${sales.length.toLocaleString()} sales calls · ${payments.length.toLocaleString()} payments · ${bookings.length.toLocaleString()} bookings · ${memberCalls.length.toLocaleString()} member calls`;
+
   initFilters();
-  applyFilters();
+  initTabs();
+  renderAll();
 }
 
-function uniqSorted(arr) {
-  return [...new Set(arr.filter(Boolean))].sort((a,b) => a.localeCompare(b));
+function computeRanges() {
+  const last = arr => arr.map(r => r.date).filter(Boolean).sort().slice(-1)[0] || '—';
+  return {
+    paymentsLast: last(STATE.payments),
+    salesLast: last(STATE.sales),
+    bookingsLast: last(STATE.bookings),
+  };
 }
 
 function initFilters() {
-  const fill = (id, vals) => {
-    const sel = document.getElementById(id);
-    vals.forEach(v => {
-      const o = document.createElement('option');
-      o.value = v; o.textContent = v;
-      sel.appendChild(o);
+  const allDates = [
+    ...STATE.sales.map(r => r.date),
+    ...STATE.payments.map(r => r.date),
+    ...STATE.bookings.map(r => r.date),
+  ].filter(Boolean).sort();
+  if (!allDates.length) return;
+  const min = allDates[0], max = allDates[allDates.length - 1];
+  ['from','to'].forEach(id => {
+    const el = document.getElementById(id);
+    el.min = min; el.max = max;
+  });
+  // default 1 year window
+  document.getElementById('from').value = daysAgo(365);
+  document.getElementById('to').value = today();
+  STATE.from = document.getElementById('from').value;
+  STATE.to = document.getElementById('to').value;
+
+  ['from','to'].forEach(id => {
+    document.getElementById(id).addEventListener('change', () => {
+      STATE.from = document.getElementById('from').value;
+      STATE.to = document.getElementById('to').value;
+      renderAll();
     });
-  };
-  fill('closer', uniqSorted(RAW.map(r => r.closer)));
-  fill('setter', uniqSorted(RAW.map(r => r.setter)));
-  fill('source', uniqSorted(RAW.map(r => r.source)));
-  fill('callType', uniqSorted(RAW.map(r => r.callType)));
-
-  const dates = RAW.map(r => r.date).filter(Boolean).sort();
-  if (dates.length) {
-    document.getElementById('from').min = dates[0];
-    document.getElementById('from').max = dates[dates.length - 1];
-    document.getElementById('to').min = dates[0];
-    document.getElementById('to').max = dates[dates.length - 1];
-  }
-
-  ['from','to','closer','setter','source','callType'].forEach(id => {
-    document.getElementById(id).addEventListener('change', applyFilters);
   });
   document.getElementById('reset').addEventListener('click', () => {
-    ['from','to','closer','setter','source','callType'].forEach(id => document.getElementById(id).value = '');
-    applyFilters();
+    document.getElementById('from').value = '';
+    document.getElementById('to').value = '';
+    STATE.from = ''; STATE.to = '';
+    renderAll();
   });
-
-  document.getElementById('meta').textContent =
-    `${RAW.length.toLocaleString()} call records · ${dates[0]} → ${dates[dates.length - 1]}`;
+  document.querySelectorAll('#preset button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const r = btn.dataset.range;
+      if (r === 'all') { STATE.from = ''; STATE.to = ''; }
+      else { STATE.from = daysAgo(parseInt(r, 10)); STATE.to = today(); }
+      document.getElementById('from').value = STATE.from;
+      document.getElementById('to').value = STATE.to;
+      renderAll();
+    });
+  });
 }
 
-function getFilters() {
+function initTabs() {
+  document.querySelectorAll('#tabs button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const tab = btn.dataset.tab;
+      STATE.tab = tab;
+      document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('active', b === btn));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.dataset.tab === tab));
+      renderAll();
+    });
+  });
+}
+
+function inRange(d) {
+  if (!d) return false;
+  if (STATE.from && d < STATE.from) return false;
+  if (STATE.to && d > STATE.to) return false;
+  return true;
+}
+
+function filtered() {
   return {
-    from: document.getElementById('from').value,
-    to: document.getElementById('to').value,
-    closer: document.getElementById('closer').value,
-    setter: document.getElementById('setter').value,
-    source: document.getElementById('source').value,
-    callType: document.getElementById('callType').value,
+    sales: STATE.sales.filter(r => inRange(r.date)),
+    payments: STATE.payments.filter(r => inRange(r.date)),
+    bookings: STATE.bookings.filter(r => inRange(r.date)),
+    setters: STATE.setters.filter(r => inRange(r.date)),
+    memberCalls: STATE.memberCalls.filter(r => inRange(r.date)),
   };
 }
 
-function applyFilters() {
-  const f = getFilters();
-  const rows = RAW.filter(r => {
-    if (f.from && (!r.date || r.date < f.from)) return false;
-    if (f.to && (!r.date || r.date > f.to)) return false;
-    if (f.closer && r.closer !== f.closer) return false;
-    if (f.setter && r.setter !== f.setter) return false;
-    if (f.source && r.source !== f.source) return false;
-    if (f.callType && r.callType !== f.callType) return false;
-    return true;
-  });
-  render(rows);
+function renderAll() {
+  const f = filtered();
+  switch (STATE.tab) {
+    case 'overview':     renderOverview(f); break;
+    case 'revenue':      renderRevenue(f); break;
+    case 'sales-calls':  renderSalesCalls(f); break;
+    case 'bookings':     renderBookings(f); break;
+    case 'setters':      renderSetters(f); break;
+    case 'member-calls': renderMemberCalls(f); break;
+    case 'offers':       renderOffers(); break;
+  }
 }
 
-function render(rows) {
-  renderKpis(rows);
-  renderRevenueChart(rows);
-  renderOutcomeChart(rows);
-  renderCloserTable(rows);
-  renderSetterTable(rows);
-  renderSourceChart(rows);
-  renderProductChart(rows);
-  renderObjectionChart(rows);
-  renderRecent(rows);
-}
+/* ---------------- helpers ---------------- */
+function ymKey(d) { return d ? d.slice(0, 7) : null; }
 
-function renderKpis(rows) {
-  const total = rows.length;
-  const purchases = rows.filter(r => r.purchased === 'Yes').length;
-  const revenue = rows.reduce((s, r) => s + (r.totalAmount || 0), 0);
-  const upfront = rows.reduce((s, r) => s + (r.upfront || 0), 0);
-  const showed = rows.filter(r => r.callResult === '✔️ Showed').length;
-  const noShow = rows.filter(r => r.callResult === '❌ No Show').length;
-  const decided = rows.filter(r => r.purchased === 'Yes' || r.purchased === 'No').length;
-  const showAttemptable = showed + noShow + rows.filter(r => r.callResult === '👎 Cancelled' || r.callResult === '📅 Reschedule').length;
-
-  const kpis = [
-    { label: 'Total Calls', value: total.toLocaleString() },
-    { label: 'Sales', value: purchases.toLocaleString(), sub: decided ? `${fmtPct(purchases/decided)} close rate` : null },
-    { label: 'Revenue', value: fmtMoney(revenue) },
-    { label: 'Upfront Collected', value: fmtMoney(upfront) },
-    { label: 'Avg Deal Size', value: purchases ? fmtMoney(revenue / purchases) : '—' },
-    { label: 'Show Rate', value: showAttemptable ? fmtPct(showed / showAttemptable) : '—', sub: `${showed} showed / ${noShow} no-show` },
-  ];
-  document.getElementById('kpis').innerHTML = kpis.map(k => `
-    <div class="kpi">
+function kpiHtml(items) {
+  return items.map(k => `
+    <div class="kpi ${k.tone || ''}">
       <div class="label">${k.label}</div>
       <div class="value">${k.value}</div>
       ${k.sub ? `<div class="sub">${k.sub}</div>` : ''}
-    </div>
-  `).join('');
+    </div>`).join('');
 }
 
-function ymKey(d) { return d ? d.slice(0, 7) : null; }
+function upsertChart(id, config) {
+  if (charts[id]) charts[id].destroy();
+  const ctx = document.getElementById(id).getContext('2d');
+  charts[id] = new Chart(ctx, config);
+}
 
-function renderRevenueChart(rows) {
-  const buckets = {};
+function leaderboard(rows, keyFn, agg) {
+  const map = new Map();
   rows.forEach(r => {
-    const k = ymKey(r.date);
-    if (!k) return;
-    if (!buckets[k]) buckets[k] = { revenue: 0, sales: 0, calls: 0 };
-    buckets[k].calls += 1;
-    if (r.purchased === 'Yes') buckets[k].sales += 1;
-    buckets[k].revenue += r.totalAmount || 0;
+    const k = keyFn(r); if (!k) return;
+    if (!map.has(k)) map.set(k, { person: k, ...agg.init() });
+    agg.acc(map.get(k), r);
   });
-  const labels = Object.keys(buckets).sort();
-  const revenue = labels.map(l => buckets[l].revenue);
-  const sales = labels.map(l => buckets[l].sales);
-  const calls = labels.map(l => buckets[l].calls);
+  return [...map.values()].sort(agg.sort);
+}
 
-  upsertChart('chRevenue', {
+function renderListTable(elId, rows, columns) {
+  const el = document.getElementById(elId);
+  if (!rows.length) { el.innerHTML = '<div class="empty">No data</div>'; return; }
+  el.innerHTML = `
+    <table>
+      <thead><tr>${columns.map(c => `<th class="${c.num?'num':''}">${c.label}</th>`).join('')}</tr></thead>
+      <tbody>${rows.map(r => `<tr>${columns.map(c => `<td class="${c.num?'num':''}">${c.cell(r) ?? ''}</td>`).join('')}</tr>`).join('')}</tbody>
+    </table>`;
+}
+
+function renderBarish(canvasId, counts, max = 8, horizontal = true) {
+  const entries = Object.entries(counts).sort((a,b) => b[1] - a[1]).slice(0, max);
+  upsertChart(canvasId, {
     type: 'bar',
     data: {
-      labels,
+      labels: entries.map(e => e[0]),
+      datasets: [{ data: entries.map(e => e[1]), backgroundColor: palette }],
+    },
+    options: {
+      indexAxis: horizontal ? 'y' : 'x',
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { ticks: { color: '#8b93a7' }, grid: { color: '#262b36' } },
+        y: { ticks: { color: '#e6e8ee' }, grid: { display: false } },
+      },
+    },
+  });
+}
+
+function renderDoughnut(canvasId, counts, max = 8) {
+  const entries = Object.entries(counts).sort((a,b) => b[1] - a[1]).slice(0, max);
+  upsertChart(canvasId, {
+    type: 'doughnut',
+    data: { labels: entries.map(e => e[0]), datasets: [{ data: entries.map(e => e[1]), backgroundColor: palette, borderWidth: 0 }] },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { position: 'bottom', labels: { color: '#e6e8ee', boxWidth: 12 } } },
+    },
+  });
+}
+
+function tally(rows, keyFn) {
+  const c = {};
+  rows.forEach(r => { const k = keyFn(r) || 'Unknown'; c[k] = (c[k] || 0) + 1; });
+  return c;
+}
+
+/* ---------------- OVERVIEW ---------------- */
+function renderOverview(f) {
+  const succ = f.payments.filter(p => p.status === 'succeeded');
+  const revenue = succ.reduce((s,p) => s + (p.totalAmount || 0), 0);
+  const fees = succ.reduce((s,p) => s + (p.fee || 0), 0);
+  const refunds = succ.reduce((s,p) => s + (p.refund || 0), 0);
+  const calls = f.sales.length;
+  const closed = f.sales.filter(r => r.purchased === 'Yes').length;
+  const decided = f.sales.filter(r => r.purchased === 'Yes' || r.purchased === 'No').length;
+  const closeRate = decided ? closed / decided : null;
+  const bookings = f.bookings.length;
+  const showed = f.bookings.filter(b => /Showed/i.test(b.callResult || '')).length;
+  const noShow = f.bookings.filter(b => /No Show/i.test(b.callResult || '')).length;
+  const showRate = (showed + noShow) ? showed / (showed + noShow) : null;
+  const avgDeal = closed ? revenue / closed : null;
+
+  document.getElementById('kpisOverview').innerHTML = kpiHtml([
+    { label: 'Gross Revenue', value: fmtMoney(revenue), tone: 'green', sub: `${succ.length.toLocaleString()} payments` },
+    { label: 'Net Revenue', value: fmtMoney(revenue - fees - refunds), sub: `fees ${fmtMoney(fees)} · refunds ${fmtMoney(refunds)}` },
+    { label: 'Sales Closed', value: closed.toLocaleString(), tone: 'accent', sub: closeRate != null ? `${fmtPct(closeRate)} close rate` : null },
+    { label: 'Avg Deal Size', value: fmtMoney(avgDeal) },
+    { label: 'Sales Calls', value: calls.toLocaleString(), sub: `${decided.toLocaleString()} decided` },
+    { label: 'Bookings', value: bookings.toLocaleString(), sub: showRate != null ? `${fmtPct(showRate)} show rate` : null },
+  ]);
+
+  // monthly revenue + closed sales overlay
+  const months = {};
+  succ.forEach(p => { const k = ymKey(p.date); if (!k) return;
+    if (!months[k]) months[k] = { rev: 0, sales: 0 };
+    months[k].rev += p.totalAmount || 0;
+  });
+  f.sales.filter(r => r.purchased === 'Yes').forEach(r => {
+    const k = ymKey(r.joinDate || r.date); if (!k) return;
+    if (!months[k]) months[k] = { rev: 0, sales: 0 };
+    months[k].sales += 1;
+  });
+  const mlabels = Object.keys(months).sort();
+  upsertChart('chOverviewTrend', {
+    type: 'bar',
+    data: {
+      labels: mlabels,
       datasets: [
-        { label: 'Revenue', data: revenue, backgroundColor: '#6ea8fe', yAxisID: 'y' },
-        { label: 'Sales', data: sales, type: 'line', borderColor: '#3fbf7f', backgroundColor: '#3fbf7f', yAxisID: 'y1', tension: 0.3, pointRadius: 3 },
-        { label: 'Calls', data: calls, type: 'line', borderColor: '#f6b352', backgroundColor: '#f6b352', yAxisID: 'y1', tension: 0.3, pointRadius: 2, borderDash: [4,4] },
+        { label: 'Revenue', data: mlabels.map(l => months[l].rev), backgroundColor: '#6ea8fe', yAxisID: 'y' },
+        { label: 'Sales Closed', data: mlabels.map(l => months[l].sales), type: 'line', borderColor: '#3fbf7f', backgroundColor: '#3fbf7f', tension: 0.3, yAxisID: 'y1', pointRadius: 3 },
       ],
     },
     options: {
@@ -278,73 +550,28 @@ function renderRevenueChart(rows) {
       },
     },
   });
-}
 
-function renderOutcomeChart(rows) {
-  const counts = {};
-  rows.forEach(r => {
-    const k = r.callResult || 'Unknown';
-    counts[k] = (counts[k] || 0) + 1;
+  // revenue by program
+  const byProg = {};
+  succ.forEach(p => {
+    const k = (p.program || 'Unspecified').replace(/^The Listings Lab - /, 'TLL ');
+    byProg[k] = (byProg[k] || 0) + (p.totalAmount || 0);
   });
-  const labels = Object.keys(counts);
-  const data = labels.map(l => counts[l]);
-  upsertChart('chOutcome', {
-    type: 'doughnut',
-    data: { labels, datasets: [{ data, backgroundColor: palette, borderWidth: 0 }] },
-    options: {
-      responsive: true, maintainAspectRatio: false,
-      plugins: { legend: { position: 'bottom', labels: { color: '#e6e8ee', boxWidth: 12 } } },
-    },
-  });
-}
+  renderDoughnut('chOverviewProgram', byProg, 8);
 
-function leaderboard(rows, key) {
-  const map = {};
-  rows.forEach(r => {
-    const k = r[key]; if (!k) return;
-    if (!map[k]) map[k] = { person: k, calls: 0, sales: 0, revenue: 0 };
-    map[k].calls += 1;
-    if (r.purchased === 'Yes') map[k].sales += 1;
-    map[k].revenue += r.totalAmount || 0;
-  });
-  return Object.values(map).sort((a,b) => b.revenue - a.revenue);
-}
-
-function renderTable(elId, rows) {
-  const el = document.getElementById(elId);
-  if (!rows.length) { el.innerHTML = '<div class="empty">No data</div>'; return; }
-  el.innerHTML = `
-    <table>
-      <thead><tr>
-        <th>Name</th><th class="num">Calls</th><th class="num">Sales</th>
-        <th class="num">Close %</th><th class="num">Revenue</th>
-      </tr></thead>
-      <tbody>
-        ${rows.map(r => `
-          <tr>
-            <td>${r.person}</td>
-            <td class="num">${r.calls}</td>
-            <td class="num">${r.sales}</td>
-            <td class="num">${r.calls ? fmtPct(r.sales / r.calls) : '—'}</td>
-            <td class="num">${fmtMoney(r.revenue)}</td>
-          </tr>`).join('')}
-      </tbody>
-    </table>
-  `;
-}
-
-function renderCloserTable(rows) { renderTable('closerTable', leaderboard(rows, 'closer').slice(0, 10)); }
-function renderSetterTable(rows) { renderTable('setterTable', leaderboard(rows, 'setter').slice(0, 10)); }
-
-function renderBarish(canvasId, rows, key, max = 8) {
-  const counts = {};
-  rows.forEach(r => { const k = r[key] || 'Unknown'; counts[k] = (counts[k] || 0) + 1; });
-  const entries = Object.entries(counts).sort((a,b) => b[1] - a[1]).slice(0, max);
-  upsertChart(canvasId, {
+  // funnel (last 90d of bookings + sales)
+  const cutoff = daysAgo(90);
+  const recent = {
+    bookings: STATE.bookings.filter(b => b.date && b.date >= cutoff).length,
+    showed: STATE.bookings.filter(b => b.date && b.date >= cutoff && /Showed/i.test(b.callResult || '')).length,
+    pitched: STATE.sales.filter(s => s.date && s.date >= cutoff).length,
+    closed: STATE.sales.filter(s => s.date && s.date >= cutoff && s.purchased === 'Yes').length,
+  };
+  upsertChart('chFunnel', {
     type: 'bar',
     data: {
-      labels: entries.map(e => e[0]),
-      datasets: [{ data: entries.map(e => e[1]), backgroundColor: palette }],
+      labels: ['Bookings', 'Showed', 'Sales Calls', 'Closed'],
+      datasets: [{ data: [recent.bookings, recent.showed, recent.pitched, recent.closed], backgroundColor: ['#6ea8fe','#4cd6c1','#f6b352','#3fbf7f'] }],
     },
     options: {
       indexAxis: 'y', responsive: true, maintainAspectRatio: false,
@@ -355,54 +582,372 @@ function renderBarish(canvasId, rows, key, max = 8) {
       },
     },
   });
+
+  // top closers
+  const closers = leaderboard(
+    f.sales.filter(r => r.purchased === 'Yes'),
+    r => r.closer,
+    {
+      init: () => ({ sales: 0, revenue: 0 }),
+      acc: (acc, r) => { acc.sales += 1; acc.revenue += r.totalAmount || 0; },
+      sort: (a,b) => b.revenue - a.revenue,
+    }
+  ).slice(0, 8);
+  renderListTable('topClosers', closers, [
+    { label: 'Closer', cell: r => r.person },
+    { label: 'Sales', num: true, cell: r => r.sales },
+    { label: 'Revenue', num: true, cell: r => fmtMoney(r.revenue) },
+  ]);
 }
 
-function renderSourceChart(rows) { renderBarish('chSource', rows, 'source'); }
-function renderProductChart(rows) {
-  const sold = rows.filter(r => r.purchased === 'Yes');
-  renderBarish('chProduct', sold, 'product');
-}
-function renderObjectionChart(rows) {
-  const obj = rows.filter(r => r.objection);
-  renderBarish('chObjection', obj, 'objection');
+/* ---------------- REVENUE ---------------- */
+function renderRevenue(f) {
+  const succ = f.payments.filter(p => p.status === 'succeeded');
+  const revenue = succ.reduce((s,p) => s + (p.totalAmount || 0), 0);
+  const fees = succ.reduce((s,p) => s + (p.fee || 0), 0);
+  const refunds = succ.reduce((s,p) => s + (p.refund || 0), 0);
+  const refundedPayments = f.payments.filter(p => (p.refund || 0) > 0).length;
+  const distinctPayers = new Set(succ.map(p => p.name).filter(Boolean)).size;
+  const avgPayment = succ.length ? revenue / succ.length : null;
+
+  document.getElementById('kpisRevenue').innerHTML = kpiHtml([
+    { label: 'Gross Revenue', value: fmtMoney(revenue), tone: 'green' },
+    { label: 'Net Revenue', value: fmtMoney(revenue - fees - refunds) },
+    { label: 'Successful Payments', value: succ.length.toLocaleString() },
+    { label: 'Avg Payment', value: fmtMoney(avgPayment) },
+    { label: 'Distinct Payers', value: distinctPayers.toLocaleString() },
+    { label: 'Refunds', value: fmtMoney(refunds), tone: 'amber', sub: `${refundedPayments} payments refunded` },
+  ]);
+
+  // monthly revenue
+  const m = {};
+  succ.forEach(p => { const k = ymKey(p.date); if (!k) return; m[k] = (m[k]||0) + (p.totalAmount||0); });
+  const mlabels = Object.keys(m).sort();
+  upsertChart('chRevMonth', {
+    type: 'bar',
+    data: { labels: mlabels, datasets: [{ label: 'Revenue', data: mlabels.map(l => m[l]), backgroundColor: '#6ea8fe' }] },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { ticks: { color: '#8b93a7' }, grid: { color: '#262b36' } },
+        y: { ticks: { color: '#8b93a7', callback: v => '$' + v.toLocaleString() }, grid: { color: '#262b36' } },
+      },
+    },
+  });
+
+  // by program
+  const prog = {};
+  succ.forEach(p => { const k = (p.program || 'Unspecified').replace(/^The Listings Lab - /, 'TLL '); prog[k] = (prog[k]||0) + (p.totalAmount||0); });
+  renderDoughnut('chRevProgram', prog, 10);
+
+  // daily last 90d
+  const cutoff = daysAgo(90);
+  const d = {};
+  succ.filter(p => p.date && p.date >= cutoff).forEach(p => { d[p.date] = (d[p.date]||0) + (p.totalAmount||0); });
+  const dlabels = Object.keys(d).sort();
+  upsertChart('chRevDaily', {
+    type: 'line',
+    data: { labels: dlabels, datasets: [{ label: 'Daily Revenue', data: dlabels.map(l => d[l]), borderColor: '#3fbf7f', backgroundColor: 'rgba(63,191,127,0.15)', fill: true, tension: 0.3, pointRadius: 0 }] },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { ticks: { color: '#8b93a7', maxTicksLimit: 8 }, grid: { color: '#262b36' } },
+        y: { ticks: { color: '#8b93a7', callback: v => '$' + v.toLocaleString() }, grid: { color: '#262b36' } },
+      },
+    },
+  });
+
+  // status
+  const status = tally(f.payments, p => p.status || 'unknown');
+  renderDoughnut('chRevStatus', status, 6);
+
+  // recent payments
+  const recent = [...succ].sort((a,b) => (b.date||'').localeCompare(a.date||'')).slice(0, 15);
+  renderListTable('recentPayments', recent, [
+    { label: 'Date', cell: r => r.date },
+    { label: 'Name', cell: r => r.name || '' },
+    { label: 'Program', cell: r => r.program ? `<span class="pill">${r.program}</span>` : '' },
+    { label: 'Amount', num: true, cell: r => fmtMoney(r.totalAmount) },
+    { label: 'Fee', num: true, cell: r => fmtMoney(r.fee) },
+  ]);
 }
 
-function renderRecent(rows) {
+/* ---------------- SALES CALLS ---------------- */
+function renderSalesCalls(f) {
+  const rows = f.sales;
+  const total = rows.length;
+  const purchases = rows.filter(r => r.purchased === 'Yes').length;
+  const revenue = rows.reduce((s,r) => s + (r.totalAmount || 0), 0);
+  const upfront = rows.reduce((s,r) => s + (r.upfront || 0), 0);
+  const showed = rows.filter(r => r.callResult === '✔️ Showed').length;
+  const noShow = rows.filter(r => r.callResult === '❌ No Show').length;
+  const decided = rows.filter(r => r.purchased === 'Yes' || r.purchased === 'No').length;
+  const showAttemptable = showed + noShow + rows.filter(r => r.callResult === '👎 Cancelled' || r.callResult === '📅 Reschedule').length;
+
+  document.getElementById('kpisSales').innerHTML = kpiHtml([
+    { label: 'Total Calls', value: total.toLocaleString() },
+    { label: 'Sales', value: purchases.toLocaleString(), tone: 'green', sub: decided ? `${fmtPct(purchases/decided)} close rate` : null },
+    { label: 'Revenue', value: fmtMoney(revenue) },
+    { label: 'Upfront Collected', value: fmtMoney(upfront) },
+    { label: 'Avg Deal Size', value: purchases ? fmtMoney(revenue/purchases) : '—' },
+    { label: 'Show Rate', value: showAttemptable ? fmtPct(showed/showAttemptable) : '—', sub: `${showed} showed / ${noShow} no-show` },
+  ]);
+
+  const buckets = {};
+  rows.forEach(r => {
+    const k = ymKey(r.date); if (!k) return;
+    if (!buckets[k]) buckets[k] = { revenue: 0, sales: 0, calls: 0 };
+    buckets[k].calls += 1;
+    if (r.purchased === 'Yes') buckets[k].sales += 1;
+    buckets[k].revenue += r.totalAmount || 0;
+  });
+  const labels = Object.keys(buckets).sort();
+  upsertChart('chSalesTrend', {
+    type: 'bar',
+    data: {
+      labels,
+      datasets: [
+        { label: 'Revenue', data: labels.map(l => buckets[l].revenue), backgroundColor: '#6ea8fe', yAxisID: 'y' },
+        { label: 'Sales', data: labels.map(l => buckets[l].sales), type: 'line', borderColor: '#3fbf7f', backgroundColor: '#3fbf7f', tension: 0.3, yAxisID: 'y1', pointRadius: 3 },
+        { label: 'Calls', data: labels.map(l => buckets[l].calls), type: 'line', borderColor: '#f6b352', backgroundColor: '#f6b352', tension: 0.3, yAxisID: 'y1', pointRadius: 2, borderDash: [4,4] },
+      ],
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: { legend: { labels: { color: '#e6e8ee' } } },
+      scales: {
+        x: { ticks: { color: '#8b93a7' }, grid: { color: '#262b36' } },
+        y: { position: 'left', ticks: { color: '#8b93a7', callback: v => '$' + v.toLocaleString() }, grid: { color: '#262b36' } },
+        y1: { position: 'right', ticks: { color: '#8b93a7' }, grid: { drawOnChartArea: false } },
+      },
+    },
+  });
+
+  renderDoughnut('chSalesOutcome', tally(rows, r => r.callResult || 'Unknown'));
+
+  const closerRows = leaderboard(rows, r => r.closer, {
+    init: () => ({ calls: 0, sales: 0, revenue: 0 }),
+    acc: (acc, r) => { acc.calls += 1; if (r.purchased === 'Yes') acc.sales += 1; acc.revenue += r.totalAmount || 0; },
+    sort: (a,b) => b.revenue - a.revenue,
+  }).slice(0, 10);
+  const setterRows = leaderboard(rows, r => r.setter, {
+    init: () => ({ calls: 0, sales: 0, revenue: 0 }),
+    acc: (acc, r) => { acc.calls += 1; if (r.purchased === 'Yes') acc.sales += 1; acc.revenue += r.totalAmount || 0; },
+    sort: (a,b) => b.revenue - a.revenue,
+  }).slice(0, 10);
+  const leaderCols = [
+    { label: 'Name', cell: r => r.person },
+    { label: 'Calls', num: true, cell: r => r.calls },
+    { label: 'Sales', num: true, cell: r => r.sales },
+    { label: 'Close %', num: true, cell: r => r.calls ? fmtPct(r.sales / r.calls) : '—' },
+    { label: 'Revenue', num: true, cell: r => fmtMoney(r.revenue) },
+  ];
+  renderListTable('closerTable', closerRows, leaderCols);
+  renderListTable('setterTable', setterRows, leaderCols);
+
+  renderBarish('chSalesSource', tally(rows, r => r.source));
+  renderBarish('chSalesProduct', tally(rows.filter(r => r.purchased === 'Yes'), r => r.product));
+  renderBarish('chSalesObjection', tally(rows.filter(r => r.objection), r => r.objection));
+
   const sales = rows.filter(r => r.purchased === 'Yes')
     .sort((a,b) => (b.joinDate || b.date || '').localeCompare(a.joinDate || a.date || ''))
     .slice(0, 15);
-  const el = document.getElementById('recentTable');
-  if (!sales.length) { el.innerHTML = '<div class="empty">No sales in current filter</div>'; return; }
-  el.innerHTML = `
-    <table>
-      <thead><tr>
-        <th>Date</th><th>Name</th><th>Product</th><th>Closer</th><th>Source</th><th class="num">Amount</th>
-      </tr></thead>
-      <tbody>
-        ${sales.map(r => `
-          <tr>
-            <td>${r.joinDate || r.date || ''}</td>
-            <td>${r.name || ''}</td>
-            <td>${r.product ? `<span class="pill">${r.product}</span>` : ''}</td>
-            <td>${r.closer || ''}</td>
-            <td>${r.source || ''}</td>
-            <td class="num">${fmtMoney(r.totalAmount)}</td>
-          </tr>`).join('')}
-      </tbody>
-    </table>
-  `;
+  renderListTable('recentSales', sales, [
+    { label: 'Date', cell: r => r.joinDate || r.date || '' },
+    { label: 'Name', cell: r => r.name || '' },
+    { label: 'Product', cell: r => r.product ? `<span class="pill">${r.product}</span>` : '' },
+    { label: 'Closer', cell: r => r.closer || '' },
+    { label: 'Source', cell: r => r.source || '' },
+    { label: 'Amount', num: true, cell: r => fmtMoney(r.totalAmount) },
+  ]);
 }
 
-function upsertChart(id, config) {
-  if (charts[id]) { charts[id].destroy(); }
-  const ctx = document.getElementById(id).getContext('2d');
-  charts[id] = new Chart(ctx, config);
+/* ---------------- BOOKINGS ---------------- */
+function renderBookings(f) {
+  const rows = f.bookings;
+  const showed = rows.filter(b => /Showed/i.test(b.callResult || '')).length;
+  const noShow = rows.filter(b => /No Show/i.test(b.callResult || '')).length;
+  const reschedule = rows.filter(b => /Reschedule/i.test(b.callResult || '')).length;
+  const cancelled = rows.filter(b => /Cancel/i.test(b.callResult || '')).length;
+  const attempted = showed + noShow + cancelled + reschedule;
+
+  document.getElementById('kpisBookings').innerHTML = kpiHtml([
+    { label: 'Total Bookings', value: rows.length.toLocaleString() },
+    { label: 'Showed', value: showed.toLocaleString(), tone: 'green', sub: attempted ? `${fmtPct(showed/attempted)} of attempted` : null },
+    { label: 'No Shows', value: noShow.toLocaleString(), tone: 'amber' },
+    { label: 'Rescheduled', value: reschedule.toLocaleString() },
+    { label: 'Cancelled', value: cancelled.toLocaleString() },
+    { label: 'Pending', value: rows.filter(b => /Pending/i.test(b.callResult || '')).length.toLocaleString() },
+  ]);
+
+  const m = tally(rows, b => ymKey(b.date));
+  const mlabels = Object.keys(m).filter(Boolean).sort();
+  upsertChart('chBookMonth', {
+    type: 'bar',
+    data: { labels: mlabels, datasets: [{ label: 'Bookings', data: mlabels.map(l => m[l]), backgroundColor: '#6ea8fe' }] },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { ticks: { color: '#8b93a7' }, grid: { color: '#262b36' } },
+        y: { ticks: { color: '#8b93a7' }, grid: { color: '#262b36' } },
+      },
+    },
+  });
+  renderDoughnut('chBookOutcome', tally(rows, b => b.callResult || 'Unknown'));
+  renderBarish('chBookType', tally(rows, b => b.callType), 10);
+  renderBarish('chBookSource', tally(rows, b => b.source), 10);
+}
+
+/* ---------------- SETTERS ---------------- */
+function renderSetters(f) {
+  const rows = f.setters;
+  const uniqSetters = new Set(rows.map(r => r.setter).filter(Boolean)).size;
+  const disc = rows.filter(r => /Discovery/i.test(r.callType || '')).length;
+  const strat = rows.filter(r => /Strategy/i.test(r.callType || '')).length;
+
+  document.getElementById('kpisSetters').innerHTML = kpiHtml([
+    { label: 'Submissions', value: rows.length.toLocaleString() },
+    { label: 'Active Setters', value: uniqSetters.toLocaleString() },
+    { label: 'Discovery Calls', value: disc.toLocaleString() },
+    { label: 'Strategy Calls', value: strat.toLocaleString() },
+  ]);
+
+  const board = leaderboard(rows, r => r.setter, {
+    init: () => ({ total: 0, disc: 0, strat: 0 }),
+    acc: (acc, r) => { acc.total += 1; if (/Discovery/i.test(r.callType||'')) acc.disc += 1; if (/Strategy/i.test(r.callType||'')) acc.strat += 1; },
+    sort: (a,b) => b.total - a.total,
+  });
+  renderListTable('setterLeaderboard', board, [
+    { label: 'Setter', cell: r => r.person },
+    { label: 'Total', num: true, cell: r => r.total },
+    { label: 'Discovery', num: true, cell: r => r.disc },
+    { label: 'Strategy', num: true, cell: r => r.strat },
+  ]);
+
+  const m = tally(rows, r => ymKey(r.date));
+  const mlabels = Object.keys(m).filter(Boolean).sort();
+  upsertChart('chSetterTrend', {
+    type: 'line',
+    data: { labels: mlabels, datasets: [{ label: 'Submissions', data: mlabels.map(l => m[l]), borderColor: '#6ea8fe', backgroundColor: 'rgba(110,168,254,0.2)', fill: true, tension: 0.3, pointRadius: 2 }] },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { ticks: { color: '#8b93a7' }, grid: { color: '#262b36' } },
+        y: { ticks: { color: '#8b93a7' }, grid: { color: '#262b36' } },
+      },
+    },
+  });
+  renderDoughnut('chSetterProgram', tally(rows, r => r.program), 8);
+}
+
+/* ---------------- MEMBER CALLS ---------------- */
+function renderMemberCalls(f) {
+  const rows = f.memberCalls;
+  const noShows = rows.filter(r => r.noShow).length;
+  const coaches = new Set(rows.map(r => r.coach).filter(Boolean)).size;
+  const members = new Set(rows.map(r => r.name).filter(Boolean)).size;
+
+  document.getElementById('kpisMC').innerHTML = kpiHtml([
+    { label: 'Coaching Calls', value: rows.length.toLocaleString() },
+    { label: 'Active Members', value: members.toLocaleString() },
+    { label: 'Active Coaches', value: coaches.toLocaleString() },
+    { label: 'No Shows', value: noShows.toLocaleString(), tone: 'amber', sub: rows.length ? `${fmtPct(noShows/rows.length)} of calls` : null },
+  ]);
+
+  const m = tally(rows, r => ymKey(r.date));
+  const mlabels = Object.keys(m).filter(Boolean).sort();
+  upsertChart('chMCTrend', {
+    type: 'line',
+    data: { labels: mlabels, datasets: [{ label: 'Calls', data: mlabels.map(l => m[l]), borderColor: '#3fbf7f', backgroundColor: 'rgba(63,191,127,0.2)', fill: true, tension: 0.3, pointRadius: 2 }] },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { ticks: { color: '#8b93a7' }, grid: { color: '#262b36' } },
+        y: { ticks: { color: '#8b93a7' }, grid: { color: '#262b36' } },
+      },
+    },
+  });
+  renderDoughnut('chMCType', tally(rows, r => r.noteType), 8);
+
+  const coachBoard = leaderboard(rows, r => r.coach, {
+    init: () => ({ total: 0, noShows: 0, uniqueMembers: new Set() }),
+    acc: (acc, r) => { acc.total += 1; if (r.noShow) acc.noShows += 1; if (r.name) acc.uniqueMembers.add(r.name); },
+    sort: (a,b) => b.total - a.total,
+  });
+  renderListTable('coachTable', coachBoard, [
+    { label: 'Coach', cell: r => r.person },
+    { label: 'Calls', num: true, cell: r => r.total },
+    { label: 'Unique Members', num: true, cell: r => r.uniqueMembers.size },
+    { label: 'No Shows', num: true, cell: r => r.noShows },
+    { label: 'No-Show %', num: true, cell: r => r.total ? fmtPct(r.noShows/r.total) : '—' },
+  ]);
+}
+
+/* ---------------- OFFERS ---------------- */
+function renderOffers() {
+  const rows = STATE.offers;
+  const launched = rows.filter(o => o.status === 'Launched').length;
+  const retired = rows.filter(o => o.status === 'No Longer Selling').length;
+  const avgPif = (() => {
+    const prices = rows.map(o => o.pifPrice).filter(p => p != null && p > 0);
+    return prices.length ? prices.reduce((s,n) => s+n, 0) / prices.length : null;
+  })();
+
+  document.getElementById('kpisOffers').innerHTML = kpiHtml([
+    { label: 'Total Offers', value: rows.length.toLocaleString() },
+    { label: 'Launched', value: launched.toLocaleString(), tone: 'green' },
+    { label: 'No Longer Selling', value: retired.toLocaleString() },
+    { label: 'Avg PIF Price', value: fmtMoney(avgPif) },
+  ]);
+
+  renderDoughnut('chOfferType', tally(rows, o => o.type || 'Unspecified'), 8);
+  renderDoughnut('chOfferStatus', tally(rows, o => o.status || 'Unspecified'), 6);
+
+  // price histogram (PIF)
+  const buckets = { '<$1k': 0, '$1-5k': 0, '$5-10k': 0, '$10-20k': 0, '$20k+': 0 };
+  rows.forEach(o => {
+    const p = o.pifPrice;
+    if (p == null) return;
+    if (p < 1000) buckets['<$1k']++;
+    else if (p < 5000) buckets['$1-5k']++;
+    else if (p < 10000) buckets['$5-10k']++;
+    else if (p < 20000) buckets['$10-20k']++;
+    else buckets['$20k+']++;
+  });
+  upsertChart('chOfferPrice', {
+    type: 'bar',
+    data: { labels: Object.keys(buckets), datasets: [{ data: Object.values(buckets), backgroundColor: palette }] },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { ticks: { color: '#e6e8ee' }, grid: { display: false } },
+        y: { ticks: { color: '#8b93a7' }, grid: { color: '#262b36' } },
+      },
+    },
+  });
+
+  const ordered = [...rows].sort((a,b) => (b.pifPrice||0) - (a.pifPrice||0));
+  renderListTable('offerTable', ordered, [
+    { label: 'Name', cell: o => o.name },
+    { label: 'Type', cell: o => o.type ? `<span class="pill">${o.type}</span>` : '' },
+    { label: 'Status', cell: o => o.status || '' },
+    { label: 'PIF', num: true, cell: o => fmtMoney(o.pifPrice) },
+    { label: 'PP Down', num: true, cell: o => fmtMoney(o.ppDown) },
+  ]);
 }
 
 Chart.defaults.color = '#8b93a7';
 Chart.defaults.borderColor = '#262b36';
 load().catch(e => {
   document.getElementById('meta').textContent = 'Failed to load data: ' + e.message;
+  console.error(e);
 });
 </script>
 </body>
